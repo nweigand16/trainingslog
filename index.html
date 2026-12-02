@@ -105,7 +105,7 @@ textarea{min-height:56px;resize:vertical}
 .sortbar button{border:0;background:transparent;font:600 14px "Roboto Flex",Roboto,sans-serif;color:var(--mute);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:38px}
 .sortbar button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .own{margin:8px 0}
-.exitbar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:420px;margin:0 auto}.exitbar span{flex:1;font-weight:600}
+.exitbar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:420px;margin:0 auto}.exitbar span{flex:1;font-weight:600}.exitbar small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .filt{margin:6px 0 10px}.filt summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);background:var(--card)}.filt summary::-webkit-details-marker{display:none}.filt summary::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3 5h18l-7 8v6l-4 2v-8z%27 fill=%27black%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3 5h18l-7 8v6l-4 2v-8z%27 fill=%27black%27/%3E%3C/svg%3E") center/contain no-repeat}.filt.on summary{background:var(--gt);border-color:var(--gt);color:light-dark(#00105c,#e0e3ff)}
 .parth{font-weight:700;font-size:17px;margin:14px 0 2px}.parth:first-child{margin-top:0}.parth small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 #setRows .addset{margin-bottom:6px}
@@ -214,7 +214,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
     <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span>
     <div><h1 id="hello">Mein Trainingslog</h1><div class="store" id="store">Lädt …</div></div>
   </div>
-  <div class="exitbar" id="exitBar" hidden><span>App beenden?</span><button type="button" class="mini danger solid" id="exitYes">Ja</button><button type="button" class="mini" id="exitNo">Nein</button></div>
+  <div class="exitbar" id="exitBar" hidden><span>App beenden?<small>Zum Beenden nochmal Zurück drücken.</small></span><button type="button" class="mini" id="exitNo">Nein</button></div>
   <nav class="nav" role="tablist" aria-label="Bereiche">
     <button data-nav="train" aria-selected="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span>Training</button>
     <button data-nav="hist" aria-selected="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Verlauf</button>
@@ -236,9 +236,9 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
       </div>
 
       <form id="formG">
-        <div id="picker"><div class="edhead"><span class="l">Gerät wählen</span><button type="button" class="pen" data-pen="g" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Bearbeiten</span></button></div><p class="edhint" id="edHintG" hidden>Tippe auf ein Gerät, um Name und Beschreibung zu ändern.</p><div class="groups" id="groups"></div>
+        <div id="picker"><div class="edhead"><span class="l">Gerät wählen</span><button type="button" class="pen" data-pen="g" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Bearbeiten</span></button></div><p class="edhint" id="edHintG" hidden>Tippe auf ein Gerät, um Name, Beschreibung oder Hersteller zu ändern.</p><div class="groups" id="groups"></div>
         <div class="devlist" id="devs"></div>
-        <div class="ownbox edbox" id="edG" hidden><b>Bearbeiten</b><input type="text" id="edNameG" maxlength="40" autocomplete="off" aria-label="Name"><input type="text" id="edDescG" maxlength="80" autocomplete="off" placeholder="Kurze Beschreibung" aria-label="Beschreibung"><div class="ownbtns"><button type="button" class="mini ok" data-edok="g">Speichern</button><button type="button" class="mini" data-edno="g">Abbrechen</button></div><button type="button" class="rmlink" data-norec hidden style="color:var(--g)">Nur aus „Zuletzt“ ausblenden</button><button type="button" class="rmlink" data-edrm="g">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfG" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="g">Ja, entfernen</button><button type="button" class="mini" data-cfno="g">Abbrechen</button></div></div><button type="button" class="restore" id="resG" hidden></button><div id="addBoxG"><div class="inline"><input type="text" id="newDev" placeholder="Gerät oder Übung nicht dabei? Name eintippen" autocomplete="off" maxlength="40"><button type="button" class="chip" id="addDev">OK</button></div></div></div>
+        <div class="ownbox edbox" id="edG" hidden><b>Bearbeiten</b><input type="text" id="edNameG" maxlength="40" autocomplete="off" aria-label="Name"><input type="text" id="edDescG" maxlength="80" autocomplete="off" placeholder="Kurze Beschreibung" aria-label="Beschreibung"><input type="text" id="edBrandG" maxlength="30" autocomplete="off" placeholder="Hersteller, z. B. gym80 oder Cybex" aria-label="Hersteller"><div class="ownbtns"><button type="button" class="mini ok" data-edok="g">Speichern</button><button type="button" class="mini" data-edno="g">Abbrechen</button></div><button type="button" class="rmlink" data-norec hidden style="color:var(--g)">Nur aus „Zuletzt“ entfernen</button><button type="button" class="rmlink" data-edrm="g">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfG" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="g">Ja, löschen</button><button type="button" class="mini" data-cfno="g">Abbrechen</button></div></div><button type="button" class="restore" id="resG" hidden></button><div id="addBoxG"><div class="inline"><input type="text" id="newDev" placeholder="Gerät oder Übung nicht dabei? Name eintippen" autocomplete="off" maxlength="40"><button type="button" class="chip" id="addDev">OK</button></div></div></div>
         <div id="setBox" hidden>
           <button type="button" class="back" id="chg">‹ Zurück zur Geräteübersicht</button>
           <div class="selhead"><div><div class="sel" id="selName"></div><div class="mus" id="musTxt"></div></div><div id="musFig"></div></div>
@@ -263,7 +263,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 
       <form id="formC" hidden>
         <div class="edhead"><span class="l">Gerät</span><button type="button" class="pen" data-pen="c" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Bearbeiten</span></button></div><p class="edhint" id="edHintC" hidden>Tippe auf ein Gerät, um es umzubenennen.</p>
-        <div class="chips" id="cDevs"></div><div class="ownbox edbox" id="edC" hidden><b>Bearbeiten</b><input type="text" id="edNameC" maxlength="40" autocomplete="off" aria-label="Name"><div class="ownbtns"><button type="button" class="mini ok" data-edok="c">Speichern</button><button type="button" class="mini" data-edno="c">Abbrechen</button></div><button type="button" class="rmlink" data-edrm="c">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfC" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="c">Ja, entfernen</button><button type="button" class="mini" data-cfno="c">Abbrechen</button></div></div><button type="button" class="restore" id="resC" hidden></button>
+        <div class="chips" id="cDevs"></div><div class="ownbox edbox" id="edC" hidden><b>Bearbeiten</b><input type="text" id="edNameC" maxlength="40" autocomplete="off" aria-label="Name"><div class="ownbtns"><button type="button" class="mini ok" data-edok="c">Speichern</button><button type="button" class="mini" data-edno="c">Abbrechen</button></div><button type="button" class="rmlink" data-edrm="c">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfC" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="c">Ja, löschen</button><button type="button" class="mini" data-cfno="c">Abbrechen</button></div></div><button type="button" class="restore" id="resC" hidden></button>
         <div class="inline"><input type="text" id="cNew" placeholder="Anderes Cardio-Gerät" autocomplete="off"><button type="button" class="chip" id="cAdd">OK</button></div>
         <span class="l">Dauer</span>
         <div class="chips" id="cMins"></div>
@@ -277,7 +277,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 
       <form id="formY" hidden>
         <div class="edhead"><span class="l">Was hast du gemacht?</span><button type="button" class="pen" data-pen="y" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Bearbeiten</span></button></div><p class="edhint" id="edHintY" hidden>Tippe auf eine Sportart, um sie umzubenennen.</p>
-        <div class="chips" id="sports"></div><div class="ownbox edbox" id="edY" hidden><b>Bearbeiten</b><input type="text" id="edNameY" maxlength="40" autocomplete="off" aria-label="Name"><div class="ownbtns"><button type="button" class="mini ok" data-edok="y">Speichern</button><button type="button" class="mini" data-edno="y">Abbrechen</button></div><button type="button" class="rmlink" data-edrm="y">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfY" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="y">Ja, entfernen</button><button type="button" class="mini" data-cfno="y">Abbrechen</button></div></div><button type="button" class="restore" id="resY" hidden></button>
+        <div class="chips" id="sports"></div><div class="ownbox edbox" id="edY" hidden><b>Bearbeiten</b><input type="text" id="edNameY" maxlength="40" autocomplete="off" aria-label="Name"><div class="ownbtns"><button type="button" class="mini ok" data-edok="y">Speichern</button><button type="button" class="mini" data-edno="y">Abbrechen</button></div><button type="button" class="rmlink" data-edrm="y">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfY" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="y">Ja, löschen</button><button type="button" class="mini" data-cfno="y">Abbrechen</button></div></div><button type="button" class="restore" id="resY" hidden></button>
         <div class="inline"><input type="text" id="yNew" placeholder="Andere Sportart" autocomplete="off"><button type="button" class="chip" id="yAdd">OK</button></div>
         <span class="l">Dauer</span>
         <div class="chips" id="mins"></div>
@@ -402,7 +402,8 @@ function bodySvg(ms){
   if(on("hams"))B+=two(b,(c,k)=>E(c+k*5.6,70,3.7,8.5));
   return `<svg viewBox="${vb}" role="img" aria-label="Muskelgruppen"><g fill="var(--bodyf)" stroke="var(--bodys)" stroke-width=".8">${base(a)}${base(b)}</g>${F}${B}</svg>`;
 }
-const isCybex=n=>/cybex/i.test(BRAND[orig("g",n)]||"");
+const brandOf=k=>(prefs.brand&&k in prefs.brand)?prefs.brand[k]:(BRAND[k]||"");
+const isCybex=n=>/cybex/i.test(brandOf(orig("g",n)));
 const ASSIST=n=>/assist/i.test(n);
 const CARDIO=["Crosstrainer","Stairmaster","Skiergometer","Rudergerät","Laufband","Fahrrad-Ergometer","Spinning-Rad"];
 const SPORTS=["Yoga","Laufen","Radfahren","Schwimmen","Wandern"];
@@ -420,8 +421,8 @@ let g={dev:null,sets:[]},grp=null,extra={g:[],c:[],y:[]};
 let c={dev:null,min:10,km:"",warm:true};
 let y={sport:"Yoga",min:45,rpe:null};
 const LSPR="trainingslog-prefs";
-let prefs={hidden:{g:[],c:[],y:[]},desc:{},custom:{g:[],c:[],y:[]},ren:{g:{},c:{},y:{}},norecent:{}};
-function cleanPrefs(o){const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,40)).slice(0,200):[];const t3=v=>({g:ar(v&&v.g),c:ar(v&&v.c),y:ar(v&&v.y)});const d={};if(o&&o.desc&&typeof o.desc==="object")Object.keys(o.desc).slice(0,300).forEach(k=>{if(typeof o.desc[k]==="string")d[k.slice(0,40)]=o.desc[k].slice(0,80)});const mp=v=>{const r={};if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="string"&&v[k].trim())r[k.slice(0,40)]=v[k].slice(0,40)});return r};const rn=o&&o.ren;return{hidden:t3(o&&o.hidden),desc:d,custom:t3(o&&o.custom),ren:{g:mp(rn&&rn.g),c:mp(rn&&rn.c),y:mp(rn&&rn.y)},norecent:(()=>{const r={};const v=o&&o.norecent;if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="number")r[k.slice(0,40)]=v[k]});return r})()}}
+let prefs={hidden:{g:[],c:[],y:[]},desc:{},custom:{g:[],c:[],y:[]},ren:{g:{},c:{},y:{}},norecent:{},brand:{}};
+function cleanPrefs(o){const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,40)).slice(0,200):[];const t3=v=>({g:ar(v&&v.g),c:ar(v&&v.c),y:ar(v&&v.y)});const d={};if(o&&o.desc&&typeof o.desc==="object")Object.keys(o.desc).slice(0,300).forEach(k=>{if(typeof o.desc[k]==="string")d[k.slice(0,40)]=o.desc[k].slice(0,80)});const mp=v=>{const r={};if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="string"&&v[k].trim())r[k.slice(0,40)]=v[k].slice(0,40)});return r};const rn=o&&o.ren;return{hidden:t3(o&&o.hidden),desc:d,custom:t3(o&&o.custom),ren:{g:mp(rn&&rn.g),c:mp(rn&&rn.c),y:mp(rn&&rn.y)},brand:(()=>{const r={};const v=o&&o.brand;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string")r[k.slice(0,40)]=v[k].slice(0,30)});return r})(),norecent:(()=>{const r={};const v=o&&o.norecent;if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="number")r[k.slice(0,40)]=v[k]});return r})()}}
 try{prefs=cleanPrefs(JSON.parse(localStorage.getItem(LSPR)||"{}"))}catch(e){}
 extra={g:[...prefs.custom.g],c:[...prefs.custom.c],y:[...prefs.custom.y]};
 const edit={g:false,c:false,y:false};let askHide=null,editItem=null;
@@ -430,7 +431,7 @@ const dn=(t,k)=>prefs.ren[t][k]||k;
 function orig(t,n){const m=prefs.ren[t];for(const k in m)if(m[k]===n)return k;return n}
 const isBuiltin=(t,k)=>t==="g"?(k in HINT):(t==="c"?CARDIO:SPORTS).includes(k);
 const RENDER=t=>({g:renderG,c:renderC,y:renderY})[t]();
-function openEdit(t,n){askHide=null;editItem={t,n};const T=t.toUpperCase();$("edName"+T).value=n;if(t==="g"){const k=orig("g",n),l=lastFor("g","geraet",n);$("edDescG").value=prefs.desc[k]||HINT[k]||""}RENDER(t)}
+function openEdit(t,n){askHide=null;editItem={t,n};const T=t.toUpperCase();$("edName"+T).value=n;if(t==="g"){const k=orig("g",n),l=lastFor("g","geraet",n);$("edDescG").value=prefs.desc[k]||HINT[k]||"";$("edBrandG").value=brandOf(k)}RENDER(t)}
 function saveEdit(){
   if(!editItem)return;const {t,n}=editItem,T=t.toUpperCase();const nn=$("edName"+T).value.trim().slice(0,40);if(!nn)return;
   const k=orig(t,n),bi=isBuiltin(t,k);
@@ -440,12 +441,12 @@ function saveEdit(){
     const f=t==="y"?"sport":"geraet";entries.filter(e=>e.t===t&&e[f]===n).forEach(e=>put(Object.assign({},e,{[f]:nn})));
     if(t==="g"&&g.dev===n)g.dev=nn;if(t==="c"&&c.dev===n)c.dev=nn;if(t==="y"&&y.sport===n)y.sport=nn;
   }
-  if(t==="g"){const ds=$("edDescG").value.trim().slice(0,80);const key=bi?k:nn;if(!bi&&n!==nn)delete prefs.desc[n];if(ds&&ds!==HINT[k])prefs.desc[key]=ds;else delete prefs.desc[key]}
+  if(t==="g"){const ds=$("edDescG").value.trim().slice(0,80);const key=bi?k:nn;if(!bi&&n!==nn)delete prefs.desc[n];if(ds&&ds!==HINT[k])prefs.desc[key]=ds;else delete prefs.desc[key];const br=$("edBrandG").value.trim().slice(0,30);if(!bi&&n!==nn)delete prefs.brand[n];if(br!==(BRAND[key]||""))prefs.brand[key]=br;else delete prefs.brand[key]}
   editItem=null;savePrefs();RENDER(t);showToast("Gespeichert",false);
 }
 const isHid=(t,n)=>prefs.hidden[t].includes(n);
 function savePrefs(){prefs.custom={g:[...extra.g],c:[...extra.c],y:[...extra.y]};try{localStorage.setItem(LSPR,JSON.stringify(prefs))}catch(e){}if(typeof saveProfil==="function")saveProfil()}
-function edUi(t,T){document.querySelectorAll(`[data-pen="${t}"]`).forEach(b=>{b.setAttribute("aria-pressed",edit[t]);b.lastElementChild.textContent=edit[t]?"Bearbeiten beenden":"Bearbeiten"});const ed=$("ed"+T);if(ed&&t==="g"){const nr=ed.querySelector("[data-norec]");nr.hidden=!(grp==="Zuletzt"&&editItem&&isBuiltin("g",orig("g",editItem.n)))}if(ed){ed.hidden=!(edit[t]&&editItem&&editItem.t===t);const rl=ed.querySelector(".rmlink");if(rl&&editItem)rl.textContent=`„${editItem.n}“ aus der Liste entfernen`}const cf=$("cf"+T);if(cf){cf.hidden=!(edit[t]&&askHide&&askHide.t===t);if(!cf.hidden)cf.querySelector("p").textContent=`„${askHide.n}“ wirklich aus der Liste entfernen? Deine Einträge im Verlauf bleiben erhalten.`}const h=$("edHint"+T);if(h)h.hidden=!edit[t];const r=$("res"+T),n=prefs.hidden[t].length;if(r){r.hidden=!edit[t]||!n;r.textContent=`${n} entfernte${n===1?"s":""} zurückholen`}if(t==="g")$("addBoxG").hidden=edit.g}
+function edUi(t,T){document.querySelectorAll(`[data-pen="${t}"]`).forEach(b=>{b.setAttribute("aria-pressed",edit[t]);b.lastElementChild.textContent=edit[t]?"Bearbeiten beenden":"Bearbeiten"});const ed=$("ed"+T);if(ed&&t==="g"){const nr=ed.querySelector("[data-norec]");nr.hidden=!(grp==="Zuletzt"&&editItem&&isBuiltin("g",orig("g",editItem.n)))}if(ed){ed.hidden=!(edit[t]&&editItem&&editItem.t===t);const rl=ed.querySelector("[data-edrm]");if(rl&&editItem)rl.textContent=`„${editItem.n}“ aus der App löschen`}const cf=$("cf"+T);if(cf){cf.hidden=!(edit[t]&&askHide&&askHide.t===t);if(!cf.hidden)cf.querySelector("p").textContent=`„${askHide.n}“ wirklich aus der App löschen? Deine Einträge im Verlauf bleiben erhalten.`}const h=$("edHint"+T);if(h)h.hidden=!edit[t];const r=$("res"+T),n=prefs.hidden[t].length;if(r){r.hidden=!edit[t]||!n;r.textContent=`${n} entfernte${n===1?"s":""} zurückholen`}if(t==="g")$("addBoxG").hidden=edit.g}
 
 function norm(e){
   e=Object.assign({},e);
@@ -527,7 +528,7 @@ function renderG(){
   const names=(recent.length?["Zuletzt"]:[]).concat(Object.keys(GROUPS));
   if(!grp||!names.includes(grp))grp=names[0];
   $("groups").innerHTML=names.map(n=>`<button type="button" class="chip" data-grp="${esc(n)}" aria-pressed="${n===grp}">${esc(n)}</button>`).join("");
-  const list=grp==="Zuletzt"?recent.map(n=>{const k=orig("g",n),l=lastFor("g","geraet",n);return [n,prefs.desc[k]||HINT[k]||(l&&l.notiz)||"selbst angelegt",BRAND[k]]}):GROUPS[grp].map(([n,h,b])=>[dn("g",n),prefs.desc[n]||h,b]).filter(([n])=>!isHid("g",n));
+  const list=grp==="Zuletzt"?recent.map(n=>{const k=orig("g",n),l=lastFor("g","geraet",n);return [n,prefs.desc[k]||HINT[k]||(l&&l.notiz)||"selbst angelegt",brandOf(k)]}):GROUPS[grp].map(([n,h,b])=>[dn("g",n),prefs.desc[n]||h,brandOf(n)]).filter(([n])=>!isHid("g",n));
   {const rs=$("resG");rs.parentNode.insertBefore($("edG"),rs);rs.parentNode.insertBefore($("cfG"),rs)}
   $("devs").innerHTML=list.length?list.map(([n,h,b])=>edit.g?`<button type="button" class="edrow" data-edit-g="${esc(n)}" aria-pressed="${!!(editItem&&editItem.t==="g"&&editItem.n===n)||!!(askHide&&askHide.t==="g"&&askHide.n===n)}"><div><b>${esc(n)}${b?`<span class="brand">${esc(b)}</span>`:""}</b><small>${esc(h)}</small></div><span class="edgo">✎</span></button>`:`<button type="button" class="dev" data-dev="${esc(n)}" aria-pressed="${n===g.dev}"><b>${esc(n)}${b?`<span class="brand">${esc(b)}</span>`:""}</b><small>${esc(h)}</small></button>`).join(""):`<p class="hint">In dieser Gruppe ist nichts mehr übrig.</p>`;
   edUi("g","G");
@@ -833,7 +834,7 @@ window.addEventListener("popstate",()=>{if(!BK)return;
   if(curPage!=="train"){showPage("train");guard=false;return}
   guard=false;$("exitBar").hidden=false});
 $("exitNo").onclick=()=>{$("exitBar").hidden=true;ensureGuard()};
-$("exitYes").onclick=()=>{$("exitBar").hidden=true;try{window.close()}catch(e){}setTimeout(()=>{try{history.back()}catch(e){}},150)};
+
 document.addEventListener("focusout",ev=>{const t=ev.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA")){setTimeout(()=>{try{window.scrollTo(window.scrollX,window.scrollY);document.body.style.transform="translateZ(0)";requestAnimationFrame(()=>document.body.style.transform="")}catch(e){}},80)}});
 
 function mirrorStore(){const t=$("store").textContent;$("store2").textContent=t==="In deinem Konto gespeichert"?"Deine Einträge sind in deinem Claude-Konto gespeichert, zusätzlich als Kopie auf diesem Gerät.":/^Nur auf diesem Gerät/.test(t)?"Deine Einträge sind nur auf diesem Handy gespeichert, nicht in der Cloud. Lad ab und zu eine Sicherung herunter, zum Beispiel einmal pro Woche.":t+". Eine Kopie liegt auf diesem Gerät."}
