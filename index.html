@@ -105,6 +105,7 @@ textarea{min-height:56px;resize:vertical}
 .sortbar button{border:0;background:transparent;font:600 14px "Roboto Flex",Roboto,sans-serif;color:var(--mute);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:38px}
 .sortbar button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .own{margin:8px 0}
+.exitbar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:420px;margin:0 auto}.exitbar span{flex:1;font-weight:600}
 .filt{margin:6px 0 10px}.filt summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);background:var(--card)}.filt summary::-webkit-details-marker{display:none}.filt summary::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3 5h18l-7 8v6l-4 2v-8z%27 fill=%27black%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3 5h18l-7 8v6l-4 2v-8z%27 fill=%27black%27/%3E%3C/svg%3E") center/contain no-repeat}.filt.on summary{background:var(--gt);border-color:var(--gt);color:light-dark(#00105c,#e0e3ff)}
 .parth{font-weight:700;font-size:17px;margin:14px 0 2px}.parth:first-child{margin-top:0}.parth small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 #setRows .addset{margin-bottom:6px}
@@ -213,6 +214,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
     <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span>
     <div><h1 id="hello">Mein Trainingslog</h1><div class="store" id="store">Lädt …</div></div>
   </div>
+  <div class="exitbar" id="exitBar" hidden><span>App beenden?</span><button type="button" class="mini danger solid" id="exitYes">Ja</button><button type="button" class="mini" id="exitNo">Nein</button></div>
   <nav class="nav" role="tablist" aria-label="Bereiche">
     <button data-nav="train" aria-selected="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span>Training</button>
     <button data-nav="hist" aria-selected="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Verlauf</button>
@@ -313,7 +315,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
   <section class="panel">
     <h3>Dein Name</h3>
     <p class="hint" style="margin:0 0 10px">Steht dann oben als „Trainingslog von …“.</p>
-    <div class="inline"><input type="text" id="nameIn" placeholder="z. B. Niklas" autocomplete="off" maxlength="30"><button type="button" class="chip" id="nameOk">Speichern</button></div>
+    <div class="inline"><input type="text" id="nameIn" placeholder="Name eingeben" autocomplete="off" maxlength="30"><button type="button" class="chip" id="nameOk">Speichern</button></div>
     <p class="hint" id="nameNote"></p>
   </section>
   <section class="panel">
@@ -657,7 +659,7 @@ function showToast(t,undo){const box=undo?"htoast":"toast";$(box+"T").textConten
 
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(editing)endEdit();setTab(b.dataset.tab)});
 
-function pickDev(n){
+function pickDev(n){if(!g.dev)pushNav("dev");
   g.dev=n;const cps=COMBO[orig("g",n)];
   const def=l=>l?l.sets.map(s=>({kg:s.kg,wdh:s.wdh})):[{kg:20,wdh:12},{kg:20,wdh:12},{kg:20,wdh:12}];
   g.parts=cps?cps.map(pn=>({name:pn,sets:def(lastFor("g","geraet",pn))})):null;
@@ -698,7 +700,7 @@ $("delOk").onclick=()=>{
   const old=g.dev;devEntries(old).forEach(e=>del(e.id));
   extra.g=extra.g.filter(x=>x!==old);delete prefs.desc[old];savePrefs();g.dev=null;renderG();showToast("„"+old+"“ gelöscht",false);
 };
-$("chg").onclick=()=>{if(editing){endEdit();return}g.dev=null;renderG();toEntry()};
+$("chg").onclick=()=>{if(editing){endEdit();return}if(BK&&navStack[navStack.length-1]==="dev"){history.back();return}g.dev=null;renderG();toEntry()};
 $("addSet").onclick=()=>{const s=g.sets[g.sets.length-1]||{kg:20,wdh:12};g.sets.push({kg:s.kg,wdh:s.wdh});renderSets()};
 function addCustom(inp,t,fn){const v=$(inp).value.trim().slice(0,40);if(!v)return;if(!extra[t].includes(v))extra[t].unshift(v);prefs.hidden[t]=prefs.hidden[t].filter(x=>x!==v);$(inp).value="";savePrefs();fn(v)}
 $("addDev").onclick=()=>addCustom("newDev","g",v=>{grp="Zuletzt";pickDev(v)});
@@ -759,7 +761,7 @@ $("calDay").addEventListener("click",ev=>{
 function setTab(t){document.querySelectorAll("[data-tab]").forEach(o=>o.setAttribute("aria-selected",o.dataset.tab===t));$("formG").hidden=t!=="g";$("formC").hidden=t!=="c";$("formY").hidden=t!=="y"}
 function endEdit(){const was=!!editing;editing=null;g.dev=null;c.dev=null;y.rpe=null;$("gNote").value="";$("yNote").value="";setDay(dayKey(new Date()));render();if(was)showPage(editFrom)}
 $("editCancel").onclick=endEdit;
-function startEdit(e){
+function startEdit(e){pushNav("edit");
   editing=e;selDay=e.day;showPage("train");setTab(e.t);
   if(e.t==="g"){g.dev=e.geraet;g.parts=null;g.sets=e.sets.map(x=>({kg:x.kg,wdh:x.wdh}));$("gNote").value=e.notiz||"";$("gZus").value=e.zusatz?de(e.zusatz):""}
   if(e.t==="c"){c.dev=e.geraet;c.min=e.min;c.km=e.km?String(e.km):"";$("cKm").value=c.km;c.warm=!!e.warm}
@@ -802,14 +804,36 @@ $("undo").onclick=async()=>{if(lastDeleted){const e=lastDeleted;lastDeleted=null
 function blurAll(){try{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}catch(e){}}
 function toEntry(){try{const t=$("entry").getBoundingClientRect().top;if(t<0)window.scrollTo(0,window.scrollY+t-8)}catch(e){}}
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("button"))blurAll()},true);
-function showPage(pg){
+let curPage="train";
+function showPage(pg){curPage=pg;
   document.querySelectorAll("[data-page]").forEach(d=>d.hidden=d.dataset.page!==pg);
   document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{histSort=b.dataset.sort;try{localStorage.setItem("trainingslog-sort",histSort)}catch(e){}renderHist()});
 document.querySelectorAll("[data-nav]").forEach(b=>b.setAttribute("aria-selected",b.dataset.nav===pg));
   try{window.scrollTo(0,0)}catch(e){}
   if(pg==="prog")renderProg();if(pg==="cal")renderCalDay();
 }
-document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>showPage(b.dataset.nav));
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{const pg=b.dataset.nav;
+  if(BK){if(pg==="train"&&curPage!=="train"&&navStack[navStack.length-1]==="page"){history.back();return}if(pg!=="train"&&curPage==="train")pushNav("page")}
+  showPage(pg)});
+/* Zurück-Taste (nur in der installierten App, nicht in Claude) */
+const BK=!window.claude&&!!(window.history&&history.pushState);
+const navStack=[];let guard=false;
+function pushNav(k){if(!BK)return;ensureGuard();navStack.push(k);try{history.pushState({tl:navStack.length},"")}catch(e){}}
+function ensureGuard(){if(!BK||guard)return;guard=true;try{history.pushState({tl:0},"")}catch(e){}}
+document.addEventListener("pointerdown",()=>ensureGuard(),{once:true,capture:true});
+function backAction(k){
+  if(k==="edit"&&editing){endEdit();return true}
+  if(k==="dev"&&g.dev&&!editing&&curPage==="train"){g.dev=null;renderG();try{window.scrollTo(0,0)}catch(e){}return true}
+  if(k==="page"&&curPage!=="train"){showPage("train");return true}
+  return false}
+window.addEventListener("popstate",()=>{if(!BK)return;
+  while(navStack.length){if(backAction(navStack.pop()))return;if(navStack.length){history.back();return}}
+  if(editing){endEdit();guard=false;return}
+  if(g.dev&&curPage==="train"){g.dev=null;renderG();guard=false;return}
+  if(curPage!=="train"){showPage("train");guard=false;return}
+  guard=false;$("exitBar").hidden=false});
+$("exitNo").onclick=()=>{$("exitBar").hidden=true;ensureGuard()};
+$("exitYes").onclick=()=>{$("exitBar").hidden=true;try{window.close()}catch(e){}setTimeout(()=>{try{history.back()}catch(e){}},150)};
 document.addEventListener("focusout",ev=>{const t=ev.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA")){setTimeout(()=>{try{window.scrollTo(window.scrollX,window.scrollY);document.body.style.transform="translateZ(0)";requestAnimationFrame(()=>document.body.style.transform="")}catch(e){}},80)}});
 
 function mirrorStore(){const t=$("store").textContent;$("store2").textContent=t==="In deinem Konto gespeichert"?"Deine Einträge sind in deinem Claude-Konto gespeichert, zusätzlich als Kopie auf diesem Gerät.":/^Nur auf diesem Gerät/.test(t)?"Deine Einträge sind nur auf diesem Handy gespeichert, nicht in der Cloud. Lad ab und zu eine Sicherung herunter, zum Beispiel einmal pro Woche.":t+". Eine Kopie liegt auf diesem Gerät."}
