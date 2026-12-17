@@ -177,6 +177,8 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 .pr .kg .num{font-size:24px;display:block}
 .pr .kg small{white-space:nowrap}
 .pr[aria-expanded=true] b{color:var(--g)}
+.pr .chev{color:var(--mute);font-size:18px;transition:transform .2s}.pr[aria-expanded=true] .chev{transform:rotate(180deg)}
+.pr{grid-template-columns:minmax(0,1fr) 84px auto 18px}
 .fig{position:relative;height:240px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font:13px "Roboto Flex",Roboto,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
@@ -264,6 +266,8 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 .tipc p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .tipc .chips{margin-top:8px;gap:6px}
 .tipc{transition:opacity .3s}.tipc.bye{background:var(--okt);color:var(--ok)}
+.paused summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+.pz{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.pz b{display:block;font-size:14px;font-weight:600}.pz small{color:var(--mute);font-size:13px}
 .tipbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .tipbtns button{border:0;background:transparent;color:var(--g);font:600 13px "Roboto Flex",Roboto,sans-serif;min-height:36px;padding:0 10px;border-radius:999px;cursor:pointer}
 .tipbtns button:first-child{background:var(--card);border:1px solid var(--line)}
@@ -452,7 +456,7 @@ HINT.Abduktor="Beine nach außen drücken";HINT.Adduktor="Beine nach innen zusam
 Object.entries(COMBO).forEach(([k,ps])=>ps.forEach(p=>PARTOF[p]=k));
 const MUSCLES={"Ab- & Adduktor":["abd","add"],"Beinpresse liegend":["quads","glutes","hams"],"Beinpresse sitzend":["quads","glutes","hams"],"Hip Thrust":["glutes","hams"],"Glute Max":["glutes","hams"],"Abduktor":["abd"],"Adduktor":["add"],"Beinstrecker":["quads"],"Beinbeuger":["hams"],
 "Brustpresse":["chest","delts","tri"],"Butterfly":["chest","delts"],
-"Rückengerät mit Hörnern":["lats","upper","bi"],"Rudern mit Fußplatte":["lats","upper","bi"],"Rudern mit Brustpolster":["upper","rdelts","lats"],"Klimmzug-Assist":["lats","bi"],"Latzug":["lats","bi"],"Rückenstrecker":["lower","glutes"],
+"Rückengerät mit Hörnern":["lower","glutes"],"Rudern mit Fußplatte":["lats","upper","bi"],"Rudern mit Brustpolster":["upper","rdelts","lats"],"Klimmzug-Assist":["lats","bi"],"Latzug":["lats","bi"],"Rückenstrecker":["lower","glutes"],
 "Shoulder Press":["delts","tri"],"Chest Press":["delts","chest","tri"],"Seitheben":["delts"],"Reverse Butterfly":["rdelts","upper"],
 "Bizeps":["bi"],"Trizeps":["tri"],"Bauchgerät mit Hörnern":["abs"],"Beinheben mit Halbball":["abs"],"Astronautensitz":["obl"]};
 const MNAME={quads:"Oberschenkel vorne",hams:"Oberschenkel hinten",glutes:"Po",abd:"Po außen",add:"Innenschenkel",chest:"Brust",delts:"Schultern",rdelts:"hintere Schulter",tri:"Trizeps",bi:"Bizeps",lats:"breiter Rücken",upper:"oberer Rücken",lower:"unterer Rücken",abs:"Bauch",obl:"seitlicher Bauch"};
@@ -717,7 +721,7 @@ function spark(pts){
 function renderProg(){filtUi();
   const used=usedOf("g","geraet").filter(n=>entries.some(e=>e.t==="g"&&e.geraet===n&&inRange(e)));
   if(!used.length&&usedOf("g","geraet").length){$("progList").innerHTML=noneInRange();return}
-  if(progDev&&!used.includes(progDev))progDev=null;if(!progDev&&!progClosed)progDev=used[0]||null;
+  if(progDev&&!used.includes(progDev))progDev=null;
   if(!used.length){$("progList").innerHTML=`<p class="emptyh">Sobald du ein Gerät eingetragen hast, siehst du hier, wie sich dein Gewicht entwickelt.</p>`;return}
   const fmt=t=>new Date(t).toLocaleDateString("de-DE",{day:"numeric",month:"short"});
   $("progList").innerHTML=used.map(n=>{
@@ -725,7 +729,7 @@ function renderProg(){filtUi();
     const d=Math.round((vs[vs.length-1]-vs[0])*10)/10;const good=ASSIST(n)?d<0:d>0;
     const ch=es.length<2?"erstes Mal":d===0?"gleich":`<span class="${good?"up":""}">${d>0?"+":""}${esc(de(d))} ${U}</span>`;
     const open=n===progDev;
-    return `<button type="button" class="pr" data-pdev="${esc(n)}" aria-expanded="${open}"><span><b>${esc(n)}</b><small>${es.length===1?"1 Training":es.length+" Trainings"} seit ${esc(fmt(es[0].ts))}</small></span>${spark(vs)}<span class="kg"><span class="num">${esc(de(vs[vs.length-1]))} ${U}</span><small>${ch}</small></span></button>`+
+    return `<button type="button" class="pr" data-pdev="${esc(n)}" aria-expanded="${open}"><span><b>${esc(n)}</b><small>${es.length===1?"1 Training":es.length+" Trainings"} seit ${esc(fmt(es[0].ts))}</small></span>${spark(vs)}<span class="kg"><span class="num">${esc(de(vs[vs.length-1]))} ${U}</span><small>${ch}</small></span><span class="chev" aria-hidden="true">⌄</span></button>`+
       (open?`<div class="figwrap"><div class="fig" id="fig"></div><p class="hint">${ASSIST(n)?"Höchstes Gegengewicht pro Training. Beim Assist heißt weniger: du ziehst mehr selbst.":(noKg(n)?"Meiste Wiederholungen in einem Satz pro Training.":"Höchstes Gewicht pro Training.")+" Die einzelnen Sätze findest du im Verlauf unter „Nach Gerät“."}</p></div>`:"");
   }).join("");
   if(figRO)figRO.disconnect();
@@ -996,14 +1000,15 @@ function renderAna(){
   {const usedN=new Set(gEs.map(e=>PARTOF[e.geraet]||orig("g",e.geraet)));const fresh=Object.values(GROUPS).flat().map(([k])=>k).filter(k=>!usedN.has(k)&&!isHid("g",dn("g",k)));if(fresh.length&&gEs.length>=5){const k=pick("fresh",fresh);ideas.push({id:"fresh-"+k,t:pick("fresht",["Mal was Neues: "+dn("g",k),"Neugierig auf "+dn("g",k)+"?"]),p:(prefs.desc[k]||HINT[k]||"")+".",ds:[dn("g",k)]})}}
   /* zusammenstellen */
   const shownGood=[opener,...mix(good).slice(0,2)];
-  const open=ideas.filter(i=>!(sn[i.id]>now));const paused=ideas.length-open.length;
+  const open=ideas.filter(i=>!(sn[i.id]>now));const pausedL=ideas.filter(i=>sn[i.id]>now);const paused=pausedL.length;
   const shownIdeas=mix(open).slice(0,3);
   const gCard=o=>`<div class="tipc good"><b>${esc(o.t)}</b><p>${esc(o.p)}</p></div>`;
   const iCard=o=>`<div class="tipc" data-tipid="${esc(o.id)}"><b>${esc(o.t)}</b><p>${esc(o.p)}${o.ds&&o.ds.length&&!/^(fresh|lost)-/.test(o.id)?" "+pick("pass"+o.id,["Passt dazu:","Zum Beispiel:","Wenn du Lust hast:"]):""}</p>${o.ds?devChips(o.ds):""}<div class="tipbtns"><button type="button" data-tipact="today">✓ Heute</button><button type="button" data-tipact="next">Nächstes Mal</button><button type="button" data-tipact="away">Denk drüber nach</button></div></div>`;
   let tipsH=shownGood.map(gCard).join("");
   if(un.length)tipsH+=`<div class="tipc"><b>${un.length===1?"Ein Gerät ist":un.length+" Geräte sind"} noch keinem Muskel zugeordnet</b><p>${esc(un.join(", "))} ${un.length===1?"zählt":"zählen"} deshalb nicht mit. Tippe drauf und wähle die Muskeln aus.</p><div class="chips">${un.map(n=>`<button type="button" class="chip" data-gomus="${esc(n)}">${esc(n)} ✎</button>`).join("")}</div></div>`;
   tipsH+=shownIdeas.length?shownIdeas.map(iCard).join(""):`<div class="tipc good"><b>Gerade keine Idee offen</b><p>Genieß dein Training, wie es dir gefällt.</p></div>`;
-  if(paused)tipsH+=`<button type="button" class="restore" data-tipreset>${paused===1?"1 Idee pausiert":paused+" Ideen pausiert"} · wieder zeigen</button>`;
+  if(paused){const until=t=>{const d=new Date(t);const tm=new Date();tm.setHours(24,0,0,0);return +d<=+tm?"bis morgen":"bis "+d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short"})};
+    tipsH+=`<details class="paused"><summary>${paused===1?"1 Idee pausiert":paused+" Ideen pausiert"}</summary>${pausedL.map(i=>`<div class="pz"><span><b>${esc(i.t)}</b><small>${esc(until(sn[i.id]))}</small></span><button type="button" class="mini" data-tipun="${esc(i.id)}">Wieder zeigen</button></div>`).join("")}${paused>1?`<button type="button" class="restore" data-tipreset>Alle wieder zeigen</button>`:""}</details>`}
   h+=`<section class="panel"><h3>Für dich</h3><p class="anasub">Ändert sich mit deinen Einträgen und jeden Tag ein bisschen. Nur Anregungen, kein Muss.</p><div class="tips">${tipsH}</div></section>`;
   /* Balance */
   h+=`<section class="panel"><h3>Balance</h3><p class="anasub">Gestrichelt: der Bereich, der als ausgewogen gilt (40 bis 60 %).</p>
@@ -1034,6 +1039,7 @@ $("ana").addEventListener("click",ev=>{
     setSnooze(id,a==="today"?+mid:a==="next"?Date.now()+3*864e5:Date.now()+14*864e5);
     card.classList.add("bye");card.innerHTML=`<b>${a==="today"?"Super, viel Spaß dabei!":a==="next"?"Alles klar, ich erinnere dich in ein paar Tagen.":"Okay, die Idee macht erst mal Pause."}</b>`;setTimeout(()=>{card.style.opacity="0";setTimeout(()=>card.remove(),300)},1600);return}
   if(ev.target.closest("[data-tipreset]")){setSnooze(null,undefined);renderAna();return}
+  const tu=ev.target.closest("[data-tipun]");if(tu){const o=tipSnooze();delete o[tu.dataset.tipun];try{localStorage.setItem(LSTIP,JSON.stringify(o))}catch(e){}renderAna();return}
   const hm=ev.target.closest(".hm");if(hm&&anaVol){const m=hm.dataset.m;const v=anaVol[m]||0;$("mtip").innerHTML=`<b>${esc(MNAME[m])}</b>: ${fmt1(v)} Sätze, ${fmt1(v/anaWks)} pro Woche`;return}
   const gd=ev.target.closest("[data-godev]");if(gd){const n=gd.dataset.godev;showPage("train");setTab("g");edit.g=false;editItem=null;pickDev(n);return}
   const gm=ev.target.closest("[data-gomus]");if(gm){const n=gm.dataset.gomus;showPage("train");setTab("g");g.dev=null;edit.g=true;grp="Zuletzt";openEdit("g",n);setTimeout(()=>{const b=$("edG");if(b&&!b.hidden)b.scrollIntoView({block:"center"})},60)}
