@@ -214,6 +214,8 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 .chip.done:not([aria-pressed=true])::before{content:"✓ ";color:var(--ok);font-weight:700}
 .last.today{background:var(--okt);color:var(--ok);font-weight:500}
 .muspick{display:flex;flex-wrap:wrap;gap:6px}.muspick .chip{min-height:36px;padding:5px 11px;font-size:13px}
+.sets.nokg .set,.sets.nokg .sethead{grid-template-columns:22px minmax(0,1fr) 44px 32px}.sets.nokg .set .f:first-of-type,.sets.nokg .sethead span:nth-child(2){display:none}
+.edbox .toggle{margin-top:2px;font-size:14px;min-height:36px}
 .addbox{margin-top:14px;border:1px dashed var(--bodys)}
 .edlab{font-size:13px;font-weight:600;color:var(--mute);margin-top:2px}
 @media(max-width:420px){.nav button{font-size:11px}.nav button span{width:46px}}
@@ -313,7 +315,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
       <form id="formG">
         <div id="picker"><div class="edhead"><span class="l">Gerät wählen</span><button type="button" class="pen" data-pen="g" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Bearbeiten</span></button></div><p class="edhint" id="edHintG" hidden>Tippe auf ein Gerät, um Name, Beschreibung oder Hersteller zu ändern.</p><div class="groups" id="groups"></div>
         <div class="devlist" id="devs"></div>
-        <div class="ownbox edbox" id="edG" hidden><b>Bearbeiten</b><input type="text" id="edNameG" maxlength="40" autocomplete="off" aria-label="Name"><input type="text" id="edDescG" maxlength="80" autocomplete="off" placeholder="Kurze Beschreibung" aria-label="Beschreibung"><input type="text" id="edBrandG" maxlength="30" autocomplete="off" placeholder="Hersteller, z. B. gym80 oder Cybex" aria-label="Hersteller"><div id="edGrpBox"><div class="edlab">Kategorie</div><div class="muspick" id="edGrpG"></div></div><div class="edlab">Sätze zum Start</div><div class="muspick" id="edSetsG"></div><div class="edlab">Trainierte Muskeln (für die Analyse)</div><div class="muspick" id="edMusG"></div><div class="ownbtns"><button type="button" class="mini ok" data-edok="g">Speichern</button><button type="button" class="mini" data-edno="g">Abbrechen</button></div><button type="button" class="rmlink" data-norec hidden style="color:var(--g)">Nur aus „Zuletzt“ entfernen</button><button type="button" class="rmlink" data-edrm="g">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfG" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="g">Ja, löschen</button><button type="button" class="mini" data-cfno="g">Abbrechen</button></div></div><button type="button" class="restore" id="resG" hidden></button><div id="addBoxG" class="ownbox edbox addbox" hidden><b>Neues Gerät oder neue Übung</b><input type="text" id="newDev" placeholder="Name, z. B. Kabelzug" autocomplete="off" maxlength="40" aria-label="Name"><input type="text" id="newDesc" placeholder="Kurze Beschreibung (optional)" autocomplete="off" maxlength="80" aria-label="Beschreibung"><input type="text" id="newBrand" placeholder="Hersteller (optional)" autocomplete="off" maxlength="30" aria-label="Hersteller"><div class="edlab">Kategorie</div><div class="muspick" id="newGrp"></div><div class="edlab">Sätze zum Start</div><div class="muspick" id="newSets"></div><div class="edlab">Trainierte Muskeln (optional, der zuerst gewählte zählt als Hauptmuskel)</div><div class="muspick" id="newMus"></div><div class="ownbtns"><button type="button" class="mini ok" id="addDev">Hinzufügen</button></div><p class="hint" id="newNote" hidden style="margin:0"></p></div></div>
+        <div class="ownbox edbox" id="edG" hidden><b>Bearbeiten</b><input type="text" id="edNameG" maxlength="40" autocomplete="off" aria-label="Name"><input type="text" id="edDescG" maxlength="80" autocomplete="off" placeholder="Kurze Beschreibung" aria-label="Beschreibung"><input type="text" id="edBrandG" maxlength="30" autocomplete="off" placeholder="Hersteller, z. B. gym80 oder Cybex" aria-label="Hersteller"><label class="toggle"><input type="checkbox" id="edNoKg"> Ohne Gewicht, nur Wiederholungen</label><div id="edGrpBox"><div class="edlab">Kategorie</div><div class="muspick" id="edGrpG"></div></div><div class="edlab">Sätze zum Start</div><div class="muspick" id="edSetsG"></div><div class="edlab">Trainierte Muskeln (für die Analyse)</div><div class="muspick" id="edMusG"></div><div class="ownbtns"><button type="button" class="mini ok" data-edok="g">Speichern</button><button type="button" class="mini" data-edno="g">Abbrechen</button></div><button type="button" class="rmlink" data-norec hidden style="color:var(--g)">Nur aus „Zuletzt“ entfernen</button><button type="button" class="rmlink" data-edrm="g">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfG" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="g">Ja, löschen</button><button type="button" class="mini" data-cfno="g">Abbrechen</button></div></div><button type="button" class="restore" id="resG" hidden></button><div id="addBoxG" class="ownbox edbox addbox" hidden><b>Neues Gerät oder neue Übung</b><input type="text" id="newDev" placeholder="Name, z. B. Kabelzug" autocomplete="off" maxlength="40" aria-label="Name"><input type="text" id="newDesc" placeholder="Kurze Beschreibung (optional)" autocomplete="off" maxlength="80" aria-label="Beschreibung"><input type="text" id="newBrand" placeholder="Hersteller (optional)" autocomplete="off" maxlength="30" aria-label="Hersteller"><label class="toggle"><input type="checkbox" id="newNoKg"> Ohne Gewicht, nur Wiederholungen</label><div class="edlab">Kategorie</div><div class="muspick" id="newGrp"></div><div class="edlab">Sätze zum Start</div><div class="muspick" id="newSets"></div><div class="edlab">Trainierte Muskeln (optional, der zuerst gewählte zählt als Hauptmuskel)</div><div class="muspick" id="newMus"></div><div class="ownbtns"><button type="button" class="mini ok" id="addDev">Hinzufügen</button></div><p class="hint" id="newNote" hidden style="margin:0"></p></div></div>
         <div id="setBox" hidden>
           <button type="button" class="back" id="chg">‹ Zurück zur Geräteübersicht</button>
           <div class="selhead"><div><div class="sel" id="selName"></div><div class="mus" id="musTxt"></div></div><div id="musFig"></div></div>
@@ -501,8 +503,8 @@ let g={dev:null,sets:[]},grp=null,extra={g:[],c:[],y:[]};
 let c={dev:null,min:10,km:"",warm:true};
 let y={sport:"Yoga",min:45,rpe:null};
 const LSPR="trainingslog-prefs";
-let prefs={grp:{},nsets:{},mus:{},hidden:{g:[],c:[],y:[]},desc:{},custom:{g:[],c:[],y:[]},ren:{g:{},c:{},y:{}},norecent:{},brand:{}};
-function cleanPrefs(o){const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,40)).slice(0,200):[];const t3=v=>({g:ar(v&&v.g),c:ar(v&&v.c),y:ar(v&&v.y)});const d={};if(o&&o.desc&&typeof o.desc==="object")Object.keys(o.desc).slice(0,300).forEach(k=>{if(typeof o.desc[k]==="string")d[k.slice(0,40)]=o.desc[k].slice(0,80)});const mp=v=>{const r={};if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="string"&&v[k].trim())r[k.slice(0,40)]=v[k].slice(0,40)});return r};const rn=o&&o.ren;return{grp:(()=>{const r={};const v=o&&o.grp;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string"&&v[k] in GROUPS)r[k.slice(0,40)]=v[k]});return r})(),nsets:(()=>{const r={};const v=o&&o.nsets;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{const n=Math.round(+v[k]);if(n>=1&&n<=8)r[k.slice(0,40)]=n});return r})(),mus:(()=>{const r={};const v=o&&o.mus;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(Array.isArray(v[k]))r[k.slice(0,40)]=[...new Set(v[k].filter(m=>typeof m==="string"&&m in MNAME))]});return r})(),hidden:t3(o&&o.hidden),desc:d,custom:t3(o&&o.custom),ren:{g:mp(rn&&rn.g),c:mp(rn&&rn.c),y:mp(rn&&rn.y)},brand:(()=>{const r={};const v=o&&o.brand;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string")r[k.slice(0,40)]=v[k].slice(0,30)});return r})(),norecent:(()=>{const r={};const v=o&&o.norecent;if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="number")r[k.slice(0,40)]=v[k]});return r})()}}
+let prefs={nokg:{},grp:{},nsets:{},mus:{},hidden:{g:[],c:[],y:[]},desc:{},custom:{g:[],c:[],y:[]},ren:{g:{},c:{},y:{}},norecent:{},brand:{}};
+function cleanPrefs(o){const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,40)).slice(0,200):[];const t3=v=>({g:ar(v&&v.g),c:ar(v&&v.c),y:ar(v&&v.y)});const d={};if(o&&o.desc&&typeof o.desc==="object")Object.keys(o.desc).slice(0,300).forEach(k=>{if(typeof o.desc[k]==="string")d[k.slice(0,40)]=o.desc[k].slice(0,80)});const mp=v=>{const r={};if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="string"&&v[k].trim())r[k.slice(0,40)]=v[k].slice(0,40)});return r};const rn=o&&o.ren;return{nokg:(()=>{const r={};const v=o&&o.nokg;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="boolean")r[k.slice(0,40)]=v[k]});return r})(),grp:(()=>{const r={};const v=o&&o.grp;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string"&&v[k] in GROUPS)r[k.slice(0,40)]=v[k]});return r})(),nsets:(()=>{const r={};const v=o&&o.nsets;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{const n=Math.round(+v[k]);if(n>=1&&n<=8)r[k.slice(0,40)]=n});return r})(),mus:(()=>{const r={};const v=o&&o.mus;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(Array.isArray(v[k]))r[k.slice(0,40)]=[...new Set(v[k].filter(m=>typeof m==="string"&&m in MNAME))]});return r})(),hidden:t3(o&&o.hidden),desc:d,custom:t3(o&&o.custom),ren:{g:mp(rn&&rn.g),c:mp(rn&&rn.c),y:mp(rn&&rn.y)},brand:(()=>{const r={};const v=o&&o.brand;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string")r[k.slice(0,40)]=v[k].slice(0,30)});return r})(),norecent:(()=>{const r={};const v=o&&o.norecent;if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="number")r[k.slice(0,40)]=v[k]});return r})()}}
 try{prefs=cleanPrefs(JSON.parse(localStorage.getItem(LSPR)||"{}"))}catch(e){}
 extra={g:[...prefs.custom.g],c:[...prefs.custom.c],y:[...prefs.custom.y]};
 const edit={g:false,c:false,y:false};let askHide=null,editItem=null;
@@ -523,7 +525,7 @@ function renderNew(){$("newGrp").innerHTML=grpChips(newGrp||M2G[newMus[0]]||null
 function renderEdMus(){const own=editItem&&editItem.t==="g"&&!(orig("g",editItem.n) in HINT);$("edGrpBox").hidden=!own;if(own)$("edGrpG").innerHTML=grpChips(edGrp||M2G[edMus[0]]||null,"data-egrp");const sg=$("edSetsG");if(sg)sg.innerHTML=nsChips(edNs,"data-ens");const el=$("edMusG");if(el)el.innerHTML=Object.keys(MNAME).map(m=>{const i=edMus.indexOf(m);return `<button type="button" class="chip" data-emus="${m}" aria-pressed="${i>=0}">${esc(MNAME[m])}${i===0&&edMus.length>1?" · Haupt":""}</button>`}).join("")}
 const isBuiltin=(t,k)=>t==="g"?(k in HINT):(t==="c"?CARDIO:SPORTS).includes(k);
 const RENDER=t=>({g:renderG,c:renderC,y:renderY})[t]();
-function openEdit(t,n){askHide=null;editItem={t,n};const T=t.toUpperCase();$("edName"+T).value=n;if(t==="g"){const k=orig("g",n),l=lastFor("g","geraet",n);$("edDescG").value=prefs.desc[k]||HINT[k]||"";$("edBrandG").value=brandOf(k);edMus=[...musOf(n)];edNs=nsOf(n);edGrp=(prefs.grp&&prefs.grp[n])||null;renderEdMus()}RENDER(t)}
+function openEdit(t,n){askHide=null;editItem={t,n};const T=t.toUpperCase();$("edName"+T).value=n;if(t==="g"){const k=orig("g",n),l=lastFor("g","geraet",n);$("edDescG").value=prefs.desc[k]||HINT[k]||"";$("edBrandG").value=brandOf(k);edMus=[...musOf(n)];edNs=nsOf(n);edGrp=(prefs.grp&&prefs.grp[n])||null;$("edNoKg").checked=noKg(n);renderEdMus()}RENDER(t)}
 function saveEdit(){
   if(!editItem)return;const {t,n}=editItem,T=t.toUpperCase();const nn=$("edName"+T).value.trim().slice(0,40);if(!nn)return;
   const k=orig(t,n),bi=isBuiltin(t,k);
@@ -533,7 +535,7 @@ function saveEdit(){
     const f=t==="y"?"sport":"geraet";entries.filter(e=>e.t===t&&e[f]===n).forEach(e=>put(Object.assign({},e,{[f]:nn})));
     if(t==="g"&&g.dev===n)g.dev=nn;if(t==="c"&&c.dev===n)c.dev=nn;if(t==="y"&&y.sport===n)y.sport=nn;
   }
-  if(t==="g"){const ds=$("edDescG").value.trim().slice(0,80);const key=bi?k:nn;if(!bi&&n!==nn)delete prefs.desc[n];if(ds&&ds!==HINT[k])prefs.desc[key]=ds;else delete prefs.desc[key];const br=$("edBrandG").value.trim().slice(0,30);if(!bi&&n!==nn)delete prefs.brand[n];if(br!==(BRAND[key]||""))prefs.brand[key]=br;else delete prefs.brand[key];if(!bi&&n!==nn){delete prefs.mus[n];delete prefs.nsets[n]}if(!bi){if(n!==nn)delete prefs.grp[n];const gg=edGrp||M2G[edMus[0]];if(gg)prefs.grp[nn]=gg;else delete prefs.grp[nn]}if(edNs!==3)prefs.nsets[key]=edNs;else delete prefs.nsets[key];if(JSON.stringify(edMus)!==JSON.stringify(MUSCLES[key]||[]))prefs.mus[key]=[...edMus];else delete prefs.mus[key]}
+  if(t==="g"){const ds=$("edDescG").value.trim().slice(0,80);const key=bi?k:nn;if(!bi&&n!==nn)delete prefs.desc[n];if(ds&&ds!==HINT[k])prefs.desc[key]=ds;else delete prefs.desc[key];const br=$("edBrandG").value.trim().slice(0,30);if(!bi&&n!==nn)delete prefs.brand[n];if(br!==(BRAND[key]||""))prefs.brand[key]=br;else delete prefs.brand[key];if(!bi&&n!==nn){delete prefs.mus[n];delete prefs.nsets[n]}if(!bi){if(n!==nn)delete prefs.grp[n];const gg=edGrp||M2G[edMus[0]];if(gg)prefs.grp[nn]=gg;else delete prefs.grp[nn]}if(!bi&&n!==nn)delete prefs.nokg[n];{const nk=$("edNoKg").checked;if(nk!==!!NOKG[key])prefs.nokg[key]=nk;else delete prefs.nokg[key]}if(edNs!==3)prefs.nsets[key]=edNs;else delete prefs.nsets[key];if(JSON.stringify(edMus)!==JSON.stringify(MUSCLES[key]||[]))prefs.mus[key]=[...edMus];else delete prefs.mus[key]}
   editItem=null;savePrefs();RENDER(t);showToast("Gespeichert",false);
 }
 const isHid=(t,n)=>prefs.hidden[t].includes(n);
@@ -578,8 +580,12 @@ function del(id){
 }
 const usedOf=(t,f)=>[...new Set(entries.filter(e=>e.t===t).sort((a,b)=>b.ts-a.ts).map(e=>e[f]))];
 const lastFor=(t,f,v)=>entries.filter(e=>e.t===t&&e[f]===v).sort((a,b)=>b.ts-a.ts)[0];
+const NOKG={"Beinheben mit Halbball":true};
+const noKg=n=>{const k=orig("g",n);return(prefs.nokg&&k in prefs.nokg)?!!prefs.nokg[k]:!!NOKG[k]};
 const maxKg=e=>Math.max(0,...e.sets.map(s=>s.kg));
-const setsTxt=sets=>sets.map(x=>`${de(x.kg)} kg × ${x.wdh}`).join(" · ");
+const metric=e=>noKg(e.geraet)?Math.max(0,...e.sets.map(s=>s.wdh)):maxKg(e);
+const unit=n=>noKg(n)?"Wdh":"kg";
+const setsTxt=(sets,n)=>n&&noKg(n)?sets.map(x=>`${x.wdh} Wdh`).join(" · "):sets.map(x=>`${de(x.kg)} kg × ${x.wdh}`).join(" · ");
 
 let calOff=0;
 function renderCal(){
@@ -628,7 +634,7 @@ function renderG(){
   {const cur=edit.g&&(editItem&&editItem.t==="g"?editItem.n:askHide&&askHide.t==="g"?askHide.n:null);if(cur!=null){const row=[...$("devs").querySelectorAll("[data-edit-g]")].find(r=>r.dataset.editG===cur);if(row)row.after(editItem?$("edG"):$("cfG"))}}
   $("setBox").hidden=!g.dev;$("picker").hidden=!!g.dev;
   if(g.dev){
-    $("selName").textContent=g.dev;
+    $("selName").textContent=g.dev;document.querySelector(".sets").classList.toggle("nokg",!g.parts&&noKg(g.dev));
     $("zusBox").hidden=!isCybex(g.dev);
     const own=!(orig("g",g.dev) in HINT);$("own").hidden=!own;$("renBox").hidden=true;$("delBox").hidden=true;$("renBtn").parentElement.hidden=false;
     const ms=musOf(g.dev);
@@ -637,7 +643,7 @@ function renderG(){
     if(g.parts){const ls=g.parts.map(pt=>[pt.name,lastFor("g","geraet",pt.name)]).filter(x=>x[1]);$("last").hidden=!ls.length;$("last").innerHTML=ls.map(([pn,l])=>`Letztes Mal ${esc(pn)} (${new Date(l.ts).toLocaleDateString("de-DE",{day:"numeric",month:"short"})}): ${esc(setsTxt(l.sets))}`).join("<br>");$("addSet").hidden=true;renderSets()}else{$("addSet").hidden=false;
     const l=lastFor("g","geraet",g.dev);$("last").hidden=!l;
     const td=!!l&&l.day===selDay&&!editing;$("last").classList.toggle("today",td);
-    if(l)$("last").textContent=`${td?(selDay===dayKey(new Date())?"Heute schon gemacht":"An diesem Tag schon gemacht"):"Letztes Mal ("+new Date(l.ts).toLocaleDateString("de-DE",{day:"numeric",month:"short"})+")"}: ${setsTxt(l.sets)}${l.zusatz?" · Zusatz "+de(l.zusatz):""}`;
+    if(l)$("last").textContent=`${td?(selDay===dayKey(new Date())?"Heute schon gemacht":"An diesem Tag schon gemacht"):"Letztes Mal ("+new Date(l.ts).toLocaleDateString("de-DE",{day:"numeric",month:"short"})+")"}: ${setsTxt(l.sets,g.dev)}${l.zusatz?" · Zusatz "+de(l.zusatz):""}`;
     renderSets();}
   }
   $("saveG").hidden=!g.dev;$("pickHint").hidden=!!g.dev;
@@ -698,8 +704,8 @@ function row(e,tt){
   if(e.t==="c")return `<div class="e c" data-edit="${esc(e.id)}"><span class="bar"></span><div><b>${esc(tt||e.geraet)}</b>${e.warm?'<span class="tag">Aufwärmen</span>':""}<small>Cardio${e.km?" · "+esc(de(e.km))+" km":""}</small></div><span class="num">${esc(e.min)} min</span>${x}</div>`;
   if(e.t==="y")return `<div class="e y" data-edit="${esc(e.id)}"><span class="bar"></span><div><b>${esc(tt||e.sport)}</b><small>${esc(e.min)} min${e.notiz?" · "+esc(e.notiz):""}</small></div><span class="num">${esc(e.rpe)}/10</span>${x}</div>`;
   const prev=entries.filter(p=>p.t==="g"&&p.geraet===e.geraet&&p.ts<e.ts).sort((a,b)=>b.ts-a.ts)[0];
-  let tr="";if(prev){const d=Math.round((maxKg(e)-maxKg(prev))*10)/10;const good=ASSIST(e.geraet)?d<0:d>0;if(d)tr=` · <span class="${good?"up":""}">${d>0?"+":""}${esc(de(d))} kg</span>`}
-  return `<div class="e" data-edit="${esc(e.id)}"><span class="bar"></span><div><b>${esc(tt||e.geraet)}</b><span class="pills">${e.sets.map(x=>`<i>${esc(de(x.kg))} kg × ${esc(x.wdh)}</i>`).join("")}</span>${(e.zusatz||tr||e.notiz)?`<small>${[e.zusatz?"Zusatz "+esc(de(e.zusatz)):"",tr.replace(/^ · /,""),e.notiz?esc(e.notiz):""].filter(Boolean).join(" · ")}</small>`:""}</div><span class="num">${esc(de(maxKg(e)))} kg</span>${x}</div>`;
+  const nk=noKg(e.geraet),U=unit(e.geraet);let tr="";if(prev){const d=Math.round((metric(e)-metric(prev))*10)/10;const good=ASSIST(e.geraet)?d<0:d>0;if(d)tr=` · <span class="${good?"up":""}">${d>0?"+":""}${esc(de(d))} ${U}</span>`}
+  return `<div class="e" data-edit="${esc(e.id)}"><span class="bar"></span><div><b>${esc(tt||e.geraet)}</b><span class="pills">${e.sets.map(x=>nk?`<i>${esc(x.wdh)} Wdh</i>`:`<i>${esc(de(x.kg))} kg × ${esc(x.wdh)}</i>`).join("")}</span>${(e.zusatz||tr||e.notiz)?`<small>${[e.zusatz?"Zusatz "+esc(de(e.zusatz)):"",tr.replace(/^ · /,""),e.notiz?esc(e.notiz):""].filter(Boolean).join(" · ")}</small>`:""}</div><span class="num">${esc(de(metric(e)))} ${U}</span>${x}</div>`;
 }
 let progDev=null,progClosed=false,figRO=null;
 function spark(pts){
@@ -715,20 +721,20 @@ function renderProg(){filtUi();
   if(!used.length){$("progList").innerHTML=`<p class="emptyh">Sobald du ein Gerät eingetragen hast, siehst du hier, wie sich dein Gewicht entwickelt.</p>`;return}
   const fmt=t=>new Date(t).toLocaleDateString("de-DE",{day:"numeric",month:"short"});
   $("progList").innerHTML=used.map(n=>{
-    const all=entries.filter(e=>e.t==="g"&&e.geraet===n&&inRange(e)).sort((a,b)=>a.ts-b.ts);const byD={};all.forEach(e=>{if(!byD[e.day]||maxKg(e)>maxKg(byD[e.day]))byD[e.day]=e});const es=Object.values(byD).sort((a,b)=>a.ts-b.ts);const vs=es.map(maxKg);
+    const all=entries.filter(e=>e.t==="g"&&e.geraet===n&&inRange(e)).sort((a,b)=>a.ts-b.ts);const byD={};all.forEach(e=>{if(!byD[e.day]||metric(e)>metric(byD[e.day]))byD[e.day]=e});const es=Object.values(byD).sort((a,b)=>a.ts-b.ts);const vs=es.map(metric);const U=unit(n);
     const d=Math.round((vs[vs.length-1]-vs[0])*10)/10;const good=ASSIST(n)?d<0:d>0;
-    const ch=es.length<2?"erstes Mal":d===0?"gleich":`<span class="${good?"up":""}">${d>0?"+":""}${esc(de(d))} kg</span>`;
+    const ch=es.length<2?"erstes Mal":d===0?"gleich":`<span class="${good?"up":""}">${d>0?"+":""}${esc(de(d))} ${U}</span>`;
     const open=n===progDev;
-    return `<button type="button" class="pr" data-pdev="${esc(n)}" aria-expanded="${open}"><span><b>${esc(n)}</b><small>${es.length===1?"1 Training":es.length+" Trainings"} seit ${esc(fmt(es[0].ts))}</small></span>${spark(vs)}<span class="kg"><span class="num">${esc(de(vs[vs.length-1]))} kg</span><small>${ch}</small></span></button>`+
-      (open?`<div class="figwrap"><div class="fig" id="fig"></div><p class="hint">${ASSIST(n)?"Höchstes Gegengewicht pro Training. Beim Assist heißt weniger: du ziehst mehr selbst.":"Höchstes Gewicht pro Training. Die einzelnen Sätze findest du im Verlauf unter „Nach Gerät“."}</p></div>`:"");
+    return `<button type="button" class="pr" data-pdev="${esc(n)}" aria-expanded="${open}"><span><b>${esc(n)}</b><small>${es.length===1?"1 Training":es.length+" Trainings"} seit ${esc(fmt(es[0].ts))}</small></span>${spark(vs)}<span class="kg"><span class="num">${esc(de(vs[vs.length-1]))} ${U}</span><small>${ch}</small></span></button>`+
+      (open?`<div class="figwrap"><div class="fig" id="fig"></div><p class="hint">${ASSIST(n)?"Höchstes Gegengewicht pro Training. Beim Assist heißt weniger: du ziehst mehr selbst.":(noKg(n)?"Meiste Wiederholungen in einem Satz pro Training.":"Höchstes Gewicht pro Training.")+" Die einzelnen Sätze findest du im Verlauf unter „Nach Gerät“."}</p></div>`:"");
   }).join("");
   if(figRO)figRO.disconnect();
   const f=$("fig");if(f){figRO=new ResizeObserver(()=>drawChart());figRO.observe(f)}
 }
 function drawChart(){
   const el=$("fig");if(!el||!progDev)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;
-  const byD={};entries.filter(e=>e.t==="g"&&e.geraet===progDev&&inRange(e)).forEach(e=>{if(!byD[e.day]||maxKg(e)>maxKg(byD[e.day]))byD[e.day]=e});
-  const pts=Object.values(byD).sort((a,b)=>a.ts-b.ts).map(e=>({ts:e.ts,v:maxKg(e),e}));
+  const byD={};entries.filter(e=>e.t==="g"&&e.geraet===progDev&&inRange(e)).forEach(e=>{if(!byD[e.day]||metric(e)>metric(byD[e.day]))byD[e.day]=e});
+  const pts=Object.values(byD).sort((a,b)=>a.ts-b.ts).map(e=>({ts:e.ts,v:metric(e),e}));
   const L=40,R=24,T=30,B=28,w=W-L-R,h=H-T-B;
   let lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v));
   const span=Math.max(hi-lo,10);const stepRaw=span/3;const st=[1,2.5,5,10,20,25,50].find(x=>x>=stepRaw)||100;
@@ -741,9 +747,9 @@ function drawChart(){
   if(ts)xl+=`<text x="${X(t1)}" y="${H-8}" text-anchor="end">${esc(fmt(t1))}</text>`;
   const line=pts.map((p,i)=>(i?"L":"M")+X(p.ts).toFixed(1)+" "+Y(p.v).toFixed(1)).join("");
   const area=pts.length>1?`<path d="${line}L${X(t1)} ${T+h}L${X(t0)} ${T+h}Z" fill="var(--g)" opacity=".12"/>`:"";
-  const dots=pts.map(p=>`<circle cx="${X(p.ts)}" cy="${Y(p.v)}" r="5" fill="var(--card)" stroke="var(--g)" stroke-width="2.5"><title>${esc(fmt(p.ts)+": "+setsTxt(p.e.sets))}</title></circle>`).join("");
+  const dots=pts.map(p=>`<circle cx="${X(p.ts)}" cy="${Y(p.v)}" r="5" fill="var(--card)" stroke="var(--g)" stroke-width="2.5"><title>${esc(fmt(p.ts)+": "+setsTxt(p.e.sets,progDev))}</title></circle>`).join("");
   const last=pts[pts.length-1];
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gewichtsverlauf ${esc(progDev)}">${g2}${area}<path d="${line}" fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round"/>${dots}<text class="lv" x="${Math.min(X(last.ts),W-R)}" y="${Y(last.v)-12}" text-anchor="${ts?"end":"middle"}">${esc(de(last.v))} kg</text>${xl}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gewichtsverlauf ${esc(progDev)}">${g2}${area}<path d="${line}" fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round"/>${dots}<text class="lv" x="${Math.min(X(last.ts),W-R)}" y="${Y(last.v)-12}" text-anchor="${ts?"end":"middle"}">${esc(de(last.v))} ${unit(progDev)}</text>${xl}</svg>`;
 }
 $("progList").addEventListener("click",ev=>{const b=ev.target.closest("[data-pdev]");if(b){if(progDev===b.dataset.pdev){progDev=null;progClosed=true}else{progDev=b.dataset.pdev;progClosed=false}renderProg()}});
 function render(){renderDay();renderCal();renderG();renderC();renderY();renderProg();renderHist();if(curPage==="ana")renderAna()}
@@ -783,7 +789,7 @@ $("renNo").onclick=()=>{$("renBox").hidden=true};
 $("renOk").onclick=()=>{
   const nn=$("renIn").value.trim().slice(0,40);const old=g.dev;const ds=$("renDesc").value.trim().slice(0,80);
   if(!nn)return;
-  delete prefs.desc[old];if(ds)prefs.desc[nn]=ds;if(nn!==old)["mus","grp","nsets","brand"].forEach(f=>{if(prefs[f]&&old in prefs[f]){prefs[f][nn]=prefs[f][old];delete prefs[f][old]}})
+  delete prefs.desc[old];if(ds)prefs.desc[nn]=ds;if(nn!==old)["mus","grp","nsets","brand","nokg"].forEach(f=>{if(prefs[f]&&old in prefs[f]){prefs[f][nn]=prefs[f][old];delete prefs[f][old]}})
   if(nn===old){savePrefs();$("renBox").hidden=true;renderG();showToast("Gespeichert",false);return}
   devEntries(old).forEach(e=>put(Object.assign({},e,{geraet:nn})));
   extra.g=extra.g.map(x=>x===old?nn:x);if(!extra.g.includes(nn))extra.g.unshift(nn);
@@ -793,7 +799,7 @@ $("delBtn").onclick=()=>{const n=devEntries(g.dev).length;$("delTxt").textConten
 $("delNo").onclick=()=>{$("delBox").hidden=true};
 $("delOk").onclick=()=>{
   const old=g.dev;devEntries(old).forEach(e=>del(e.id));
-  extra.g=extra.g.filter(x=>x!==old);delete prefs.desc[old];delete prefs.mus[old];delete prefs.grp[old];delete prefs.nsets[old];savePrefs();g.dev=null;renderG();showToast("„"+old+"“ gelöscht",false);
+  extra.g=extra.g.filter(x=>x!==old);delete prefs.desc[old];delete prefs.mus[old];delete prefs.grp[old];delete prefs.nsets[old];delete prefs.nokg[old];savePrefs();g.dev=null;renderG();showToast("„"+old+"“ gelöscht",false);
 };
 $("chg").onclick=()=>{if(editing){endEdit();return}if(BK&&navStack[navStack.length-1]==="dev"){history.back();return}g.dev=null;renderG();toEntry()};
 $("addSet").onclick=()=>{const s=g.sets[g.sets.length-1]||{kg:20,wdh:12};g.sets.push({kg:s.kg,wdh:s.wdh});renderSets()};
@@ -801,7 +807,7 @@ function addCustom(inp,t,fn){const v=$(inp).value.trim().slice(0,40);if(!v)retur
 $("addDev").onclick=()=>{const v=$("newDev").value.trim().slice(0,40);if(!v){$("newNote").hidden=false;$("newNote").textContent="Bitte gib einen Namen ein.";return}
   if(allDevs().includes(v)&&!extra.g.includes(v)){$("newNote").hidden=false;$("newNote").textContent="„"+v+"“ gibt es schon.";return}
   const ds=$("newDesc").value.trim().slice(0,80),br=$("newBrand").value.trim().slice(0,30);
-  if(ds)prefs.desc[v]=ds;if(br)prefs.brand[v]=br;if(newMus.length)prefs.mus[v]=[...newMus];if(newNs!==3)prefs.nsets[v]=newNs;const ng=newGrp||M2G[newMus[0]];if(ng)prefs.grp[v]=ng;
+  if(ds)prefs.desc[v]=ds;if(br)prefs.brand[v]=br;if(newMus.length)prefs.mus[v]=[...newMus];if(newNs!==3)prefs.nsets[v]=newNs;const ng=newGrp||M2G[newMus[0]];if(ng)prefs.grp[v]=ng;if($("newNoKg").checked)prefs.nokg[v]=true;$("newNoKg").checked=false;
   $("newDesc").value="";$("newBrand").value="";$("newNote").hidden=true;newMus=[];newNs=3;newGrp=null;
   addCustom("newDev","g",v2=>{edit.g=false;editItem=null;askHide=null;grp=ng||"Zuletzt";pickDev(v2);showToast("„"+v2+"“ hinzugefügt",false)})};
 $("cAdd").onclick=()=>addCustom("cNew","c",v=>{c.dev=v;renderC()});
@@ -880,7 +886,7 @@ $("formG").addEventListener("submit",async ev=>{
     g.parts.forEach(pt=>{const st=clean(pt.sets);if(st.length){n++;put(newEntry("g",Object.assign({geraet:pt.name,sets:st},zus>0?{zusatz:zus}:{},nt?{notiz:nt}:{})))}});
     if(!n){showToast("Mindestens ein Satz mit Wiederholungen",false);return}
     const name=g.dev;$("gZus").value="";$("gNote").value="";g.dev=null;g.parts=null;renderG();afterSave(name);toEntry();return}
-  const sets=g.sets.filter(s=>s.wdh>0).map(s=>({kg:Math.max(0,s.kg),wdh:Math.round(s.wdh)}));
+  const nk0=noKg(g.dev);const sets=g.sets.filter(s=>s.wdh>0).map(s=>({kg:nk0?0:Math.max(0,s.kg),wdh:Math.round(s.wdh)}));
   if(!sets.length){showToast("Mindestens ein Satz mit Wiederholungen",false);return}
   const name=g.dev;
   const zus=isCybex(name)?num($("gZus").value):0;put(newEntry("g",Object.assign({geraet:name,sets},zus>0?{zusatz:zus}:{},$("gNote").value.trim()?{notiz:$("gNote").value.trim().slice(0,200)}:{})));$("gZus").value="";$("gNote").value="";g.dev=null;renderG();afterSave(name);toEntry()
@@ -960,7 +966,7 @@ function renderAna(){
   const top=Object.keys(vol).filter(m=>vol[m]).sort((x,z)=>vol[z]-vol[x]).slice(0,2).map(m=>MNAME[m]);
   const opener=days.size?{id:"open",t:pick("open",["Schön, dass du dabei warst","Da ist einiges zusammengekommen","Stark, wie du dranbleibst","Du warst fleißig"]),p:`${days.size} ${days.size===1?"Trainingstag":"Trainingstage"} ${rangeTxt}.${top.length?" Am meisten dabei: "+top.join(" und ")+".":""}`}
     :{id:"open0",t:"Schön, dass du reinschaust",p:`${rangeTxt.charAt(0).toUpperCase()+rangeTxt.slice(1)} ist noch nichts eingetragen. Jeder Anfang zählt, ganz in deinem Tempo.`};
-  {const best=[];new Set(gEs.filter(e=>e.day>=from).map(e=>e.geraet)).forEach(n=>{if(ASSIST(n))return;const before=gEs.filter(e=>e.geraet===n&&e.day<from);if(!before.length)return;const b0=Math.max(...before.map(maxKg)),b1=Math.max(...gEs.filter(e=>e.geraet===n&&e.day>=from).map(maxKg));if(b1>b0)best.push([n,b1,b1/b0])});
+  {const best=[];new Set(gEs.filter(e=>e.day>=from).map(e=>e.geraet)).forEach(n=>{if(ASSIST(n)||noKg(n))return;const before=gEs.filter(e=>e.geraet===n&&e.day<from);if(!before.length)return;const b0=Math.max(...before.map(maxKg)),b1=Math.max(...gEs.filter(e=>e.geraet===n&&e.day>=from).map(maxKg));if(b1>b0)best.push([n,b1,b1/b0])});
     if(best.length){const [n,kg]=best.sort((a,b)=>b[2]-a[2])[0];good.push({id:"pr",t:pick("pr",["Neuer Bestwert!","Stärker als je zuvor","Da geht was"]),p:`${n}: ${de(kg)} kg, so viel wie noch nie.`})}}
   {const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const has=new Set(entries.map(e=>e.day));let n=0;
     for(let i=0;i<60;i++){const s=new Date(mon);s.setDate(mon.getDate()-7*i);let any=false;for(let d=0;d<7;d++){const x=new Date(s);x.setDate(s.getDate()+d);if(has.has(dayKey(x)))any=true}if(any)n++;else if(i>0)break}
@@ -985,7 +991,7 @@ function renderAna(){
   }
   if(endu<150&&wks>=1)ideas.push({id:"endu",t:pick("endu",["Ein bisschen Puls?","Lust auf Bewegung draußen?","Cardio zum Aufwärmen?"]),p:`Gerade etwa ${Math.round(endu)} Minuten pro Woche. Als grobe Orientierung nennt die WHO 150 Minuten. Spaziergänge, Radfahren und Crosstrainer zählen alle mit.`});
   {const t21=new Date();t21.setDate(t21.getDate()-21);const k21=dayKey(t21);const lost=[...new Set(gEs.map(e=>e.geraet))].filter(n=>{const es2=gEs.filter(e=>e.geraet===n);return es2.length>=2&&!es2.some(e=>e.day>=k21)&&!isHid("g",n)});
-    if(lost.length){const n=pick("lost",lost),l=lastFor("g","geraet",n);ideas.push({id:"lost-"+n,t:pick("lostt",["Lange nicht gesehen: "+n,n+" vermisst dich","Wieder mal "+n+"?"]),p:`Zuletzt am ${fmtD(l.day)}: ${setsTxt(l.sets)}.`,ds:[PARTOF[n]?dn("g",PARTOF[n]):n]})}}
+    if(lost.length){const n=pick("lost",lost),l=lastFor("g","geraet",n);ideas.push({id:"lost-"+n,t:pick("lostt",["Lange nicht gesehen: "+n,n+" vermisst dich","Wieder mal "+n+"?"]),p:`Zuletzt am ${fmtD(l.day)}: ${setsTxt(l.sets,n)}.`,ds:[PARTOF[n]?dn("g",PARTOF[n]):n]})}}
   {const ys=entries.filter(e=>e.t==="y"&&orig("y",e.sport)==="Yoga");const t21=new Date();t21.setDate(t21.getDate()-21);if(ys.length&&!ys.some(e=>e.day>=dayKey(t21)))ideas.push({id:"yoga",t:pick("yoga",["Zeit für Yoga?","Mal wieder auf die Matte?"]),p:"Dein letztes Yoga ist schon ein paar Wochen her. Vielleicht passt es ja diese Woche."})}
   {const usedN=new Set(gEs.map(e=>PARTOF[e.geraet]||orig("g",e.geraet)));const fresh=Object.values(GROUPS).flat().map(([k])=>k).filter(k=>!usedN.has(k)&&!isHid("g",dn("g",k)));if(fresh.length&&gEs.length>=5){const k=pick("fresh",fresh);ideas.push({id:"fresh-"+k,t:pick("fresht",["Mal was Neues: "+dn("g",k),"Neugierig auf "+dn("g",k)+"?"]),p:(prefs.desc[k]||HINT[k]||"")+".",ds:[dn("g",k)]})}}
   /* zusammenstellen */
@@ -1025,7 +1031,7 @@ function renderAna(){
 $("anaRange").addEventListener("click",ev=>{const b=ev.target.closest("[data-ar]");if(!b)return;anaDays=+b.dataset.ar;try{localStorage.setItem("trainingslog-ana",anaDays)}catch(e){}renderAna()});
 $("ana").addEventListener("click",ev=>{
   const ta=ev.target.closest("[data-tipact]");if(ta){const card=ta.closest("[data-tipid]");const id=card.dataset.tipid,a=ta.dataset.tipact;const mid=new Date();mid.setHours(24,0,0,0);
-    setSnooze(id,a==="today"?+mid:a==="next"?Date.now()+3*864e5:Date.now()+30*864e5);
+    setSnooze(id,a==="today"?+mid:a==="next"?Date.now()+3*864e5:Date.now()+14*864e5);
     card.classList.add("bye");card.innerHTML=`<b>${a==="today"?"Super, viel Spaß dabei!":a==="next"?"Alles klar, ich erinnere dich in ein paar Tagen.":"Okay, die Idee macht erst mal Pause."}</b>`;setTimeout(()=>{card.style.opacity="0";setTimeout(()=>card.remove(),300)},1600);return}
   if(ev.target.closest("[data-tipreset]")){setSnooze(null,undefined);renderAna();return}
   const hm=ev.target.closest(".hm");if(hm&&anaVol){const m=hm.dataset.m;const v=anaVol[m]||0;$("mtip").innerHTML=`<b>${esc(MNAME[m])}</b>: ${fmt1(v)} Sätze, ${fmt1(v/anaWks)} pro Woche`;return}
