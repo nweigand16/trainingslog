@@ -206,9 +206,9 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 @media(max-width:600px){.d{aspect-ratio:1.5}.figs .num{font-size:36px}}
 /* v40: erledigt-Markierung (grün) und Analyse */
 :root{--ok:light-dark(#17663f,#8fe0b0);--onOk:light-dark(#fff,#0b2e1b);--okt:light-dark(#dcf5e6,#173a28);--okline:light-dark(#93d4ae,#2f6e4c);--heat:#7ee2a8}
-.dev.done:not([aria-pressed=true]){background:var(--okt);border-color:var(--okline)}
+.dev.done:not([aria-pressed=true]){border-color:var(--okline);box-shadow:inset 3px 0 0 var(--okline)}
 .okb{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--ok);line-height:1.2}
-.okb i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ok);color:var(--onOk);font-size:11px;font-weight:800;flex:none}
+.okb{font-weight:500}.okb i{font-style:normal;font-weight:700;flex:none}
 .chip .okn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--ok);color:var(--onOk);font-size:12px;font-weight:700;vertical-align:1px}
 .chip.done:not([aria-pressed=true]){background:var(--okt);border-color:var(--okline)}
 .chip.done:not([aria-pressed=true])::before{content:"✓ ";color:var(--ok);font-weight:700}
@@ -244,7 +244,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 .balv{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .balv b{font-weight:600;color:var(--ink)}
 .pill{display:inline-block;white-space:nowrap;flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
-.pill.ok{background:var(--okt);color:var(--ok)}.pill.warn{background:var(--ct);color:var(--c)}
+.pill.ok{background:var(--okt);color:var(--ok)}.pill.warn{background:var(--gs);color:var(--g)}
 .mrow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
 .mrow .bar{position:relative;height:12px;background:var(--empty);border-radius:6px}
 .mrow .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--g);min-width:0}
@@ -905,7 +905,7 @@ const sumOf=(v,ms)=>ms.reduce((a,m)=>a+(v[m]||0),0);
 function balRow(title,ln,rn,lv,rv,hint){
   const t=lv+rv;if(!t)return `<div class="bal"><div class="balh"><span>${esc(title)}</span></div><div class="balv">Noch keine Daten im Zeitraum.</div></div>`;
   const p=Math.round(lv/t*100);const ok=p>=40&&p<=60;
-  const v=ok?`<span class="pill ok">ausgewogen</span>`:`<span class="pill warn">mehr ${esc(p<40?ln:rn)}</span>`;
+  const v=ok?`<span class="pill ok">ausgewogen</span>`:`<span class="pill warn">gern mehr ${esc(p<40?ln:rn)}</span>`;
   return `<div class="bal"><div class="balh"><span>${esc(ln)} ${p} %</span><span>${esc(rn)} ${100-p} %</span></div><div class="balbar" role="img" aria-label="${esc(title)}: ${esc(ln)} ${p} Prozent, ${esc(rn)} ${100-p} Prozent"><i class="bl" style="width:${p}%"></i><i class="br" style="flex:1"></i><span class="zone"></span></div><div class="balv">${v}<span>${esc(hint)}</span></div></div>`}
 let anaVol=null,anaWks=1;
 function renderAna(){
@@ -928,23 +928,24 @@ function renderAna(){
   <div class="heatkey"><span class="zero"></span><span>nicht trainiert</span><span class="ramp"></span><span>wenig → am meisten</span></div></section>`;
   /* Tipps */
   const tips=[];
+  if(days.size){const top=Object.keys(vol).filter(m=>vol[m]).sort((x,z)=>vol[z]-vol[x]).slice(0,2).map(m=>MNAME[m]);tips.push(`<div class="tipc good"><b>Schön, dass du dabei warst</b><p>${days.size} ${days.size===1?"Trainingstag":"Trainingstage"} ${esc(rangeTxt)}.${top.length?" Am meisten dabei: "+esc(top.join(" und "))+".":""}</p></div>`)}
   const un=Object.keys(unk);
   if(un.length)tips.push(`<div class="tipc"><b>${un.length===1?"Ein Gerät ist":un.length+" Geräte sind"} noch keinem Muskel zugeordnet</b><p>${esc(un.join(", "))} ${un.length===1?"zählt":"zählen"} deshalb nicht mit. Tippe drauf und wähle die Muskeln aus.</p><div class="chips">${un.map(n=>`<button type="button" class="chip" data-gomus="${esc(n)}">${esc(n)} ✎</button>`).join("")}</div></div>`);
   if(mx){
     const low=Object.keys(vol).filter(m=>vol[m]<mx*0.2).sort((a,b)=>vol[a]-vol[b]);
     const seen=new Set();
     low.slice(0,2).forEach(m=>{const ds=devsFor([m],3).filter(n=>!seen.has(n));ds.forEach(n=>seen.add(n));
-      tips.push(`<div class="tipc"><b>${esc(MNAME[m])} ${vol[m]?"kam wenig vor":"kam gar nicht vor"}</b><p>${vol[m]?fmt1(vol[m]/wks)+" Sätze pro Woche":"0 Sätze"} ${esc(rangeTxt)}.${ds.length?" Passt dazu:":""}</p>${devChips(ds)}</div>`)});
-    const pu=sumOf(vol,PUSH),pl=sumOf(vol,PULL);
-    if(pu+pl&&pl/(pu+pl)<0.4)tips.push(`<div class="tipc"><b>Mehr ziehen als drücken</b><p>Du drückst deutlich mehr (Brust, Schultern, Trizeps) als du ziehst. Ein starker Rücken gleicht das aus und hilft der Haltung.</p>${devChips(devsFor(["upper","lats","rdelts"],3))}</div>`);
-    else if(pu+pl&&pu/(pu+pl)<0.4)tips.push(`<div class="tipc"><b>Etwas mehr drücken</b><p>Rücken und Bizeps sind gut dabei, Brust, Schultern und Trizeps kommen kürzer.</p>${devChips(devsFor(["chest","delts","tri"],3))}</div>`);
+      tips.push(`<div class="tipc"><b>Hier ist noch Platz: ${esc(MNAME[m])}</b><p>${vol[m]?"War "+esc(rangeTxt)+" eher selten dabei.":"War "+esc(rangeTxt)+" noch nicht dabei."}${ds.length?" Wenn du Lust hast, passt dazu:":""}</p>${devChips(ds)}</div>`)});
+    const nT0=tips.length;const pu=sumOf(vol,PUSH),pl=sumOf(vol,PULL);
+    if(pu+pl&&pl/(pu+pl)<0.4)tips.push(`<div class="tipc"><b>Kleine Idee: etwas mehr Rücken</b><p>Gerade drückst du öfter (Brust, Schultern, Trizeps), als du ziehst. Ein Rückengerät ab und zu gleicht das schön aus und tut der Haltung gut.</p>${devChips(devsFor(["upper","lats","rdelts"],3))}</div>`);
+    else if(pu+pl&&pu/(pu+pl)<0.4)tips.push(`<div class="tipc"><b>Kleine Idee: etwas mehr drücken</b><p>Rücken und Bizeps sind schön dabei. Brust, Schultern oder Trizeps dürfen gern öfter mitmachen.</p>${devChips(devsFor(["chest","delts","tri"],3))}</div>`);
     const uv=sumOf(vol,UPPER),lv=sumOf(vol,LOWER);
-    if(uv+lv&&lv/(uv+lv)<0.35)tips.push(`<div class="tipc"><b>Beine kommen zu kurz</b><p>Die Beine sind die größten Muskeln im Körper. Ein, zwei Beingeräte pro Training machen viel aus.</p>${devChips(devsFor(["quads","hams","glutes"],3))}</div>`);
-    else if(uv+lv&&uv/(uv+lv)<0.35)tips.push(`<div class="tipc"><b>Oberkörper kommt zu kurz</b><p>Du machst vor allem Beine. Nimm ein Gerät für Brust oder Rücken dazu.</p>${devChips(devsFor(["chest","lats","upper"],3))}</div>`);
-    if(!low.length&&tips.length===(un.length?1:0))tips.push(`<div class="tipc good"><b>Gut verteilt</b><p>Alle Muskelgruppen sind ${esc(rangeTxt)} dabei gewesen, nichts fällt deutlich ab.</p></div>`);
+    if(tips.length>nT0){}else if(uv+lv&&lv/(uv+lv)<0.35)tips.push(`<div class="tipc"><b>Kleine Idee: Beine mal wieder</b><p>Die Beine sind die größten Muskeln im Körper. Schon ein Beingerät beim nächsten Training bringt die Balance näher zusammen.</p>${devChips(devsFor(["quads","hams","glutes"],3))}</div>`);
+    else if(uv+lv&&uv/(uv+lv)<0.35)tips.push(`<div class="tipc"><b>Kleine Idee: Oberkörper mal wieder</b><p>Deine Beine sind fleißig. Ein Gerät für Brust oder Rücken passt gut dazu.</p>${devChips(devsFor(["chest","lats","upper"],3))}</div>`);
+    if(!low.length&&tips.length===(un.length?1:0)+(days.size?1:0))tips.push(`<div class="tipc good"><b>Schön ausgewogen</b><p>Alle Muskelgruppen waren ${esc(rangeTxt)} dabei. Mach einfach so weiter, wie es dir guttut.</p></div>`);
   }
-  if(wks>=1)tips.push(`<div class="tipc${endu>=150?" good":""}"><b>Ausdauer: ${Math.round(endu)} Minuten pro Woche</b><p>${endu>=150?"Damit liegst du im empfohlenen Bereich.":"Empfohlen sind 150 bis 300 Minuten Bewegung pro Woche, bei der du etwas außer Atem kommst."} Gezählt werden Cardio und Sport außer Yoga.</p></div>`);
-  h+=`<section class="panel"><h3>Was du mehr machen könntest</h3><p class="anasub">Tipps aus deinen Einträgen ${esc(rangeTxt)}.</p><div class="tips">${tips.join("")}</div></section>`;
+  if(wks>=1)tips.push(`<div class="tipc${endu>=150?" good":""}"><b>Ausdauer: etwa ${Math.round(endu)} Minuten pro Woche</b><p>${endu>=150?"Schön, damit bist du im empfohlenen Bereich.":"Jede Minute zählt. Als grobe Orientierung nennt die WHO 150 Minuten pro Woche, Spaziergänge und Radfahren gehören auch dazu."} Gezählt werden Cardio und Sport außer Yoga.</p></div>`);
+  h+=`<section class="panel"><h3>Ideen fürs nächste Training</h3><p class="anasub">Nur Anregungen aus deinen Einträgen, kein Muss.</p><div class="tips">${tips.join("")}</div></section>`;
   /* Balance */
   h+=`<section class="panel"><h3>Balance</h3><p class="anasub">Gestrichelt: der Bereich, der als ausgewogen gilt (40 bis 60 %).</p>
   ${balRow("Oberkörper und Beine","Oberkörper","Beine",sumOf(vol,UPPER),sumOf(vol,LOWER),"Oberkörper gegen Beine & Po")}
@@ -952,7 +953,7 @@ function renderAna(){
   ${balRow("Vorder- und Rückseite","Vorderseite","Rückseite",sumOf(vol,FRONT),sumOf(vol,BACK),"Wichtig für die Haltung")}</section>`;
   /* Muskelgruppen */
   const pw=m=>vol[m]/wks;const scale=Math.max(REF*1.25,...Object.keys(vol).map(pw));
-  h+=`<section class="panel"><h3>Muskelgruppen</h3><p class="anasub">Sätze pro Woche, ${esc(rangeTxt)}. Gepunktete Linie: Richtwert von etwa ${REF} Sätzen pro Woche für Muskelaufbau.</p><div class="mrowh"><span>Muskel</span><span></span><span>pro Woche</span></div>`+
+  h+=`<section class="panel"><h3>Muskelgruppen</h3><p class="anasub">Sätze pro Woche, ${esc(rangeTxt)}. Gepunktete Linie: etwa ${REF} Sätze pro Woche, eine Orientierung für alle, die Muskeln aufbauen wollen.</p><div class="mrowh"><span>Muskel</span><span></span><span>pro Woche</span></div>`+
     REGIONS.map(([rn,ms])=>`<div class="reg">${esc(rn)}</div>`+ms.slice().sort((a,b)=>vol[b]-vol[a]).map(m=>`<div class="mrow${vol[m]?"":" zero"}" title="${esc(MNAME[m])}: ${fmt1(vol[m])} Sätze insgesamt"><span>${esc(MNAME[m])}</span><span class="bar"><i style="width:${(pw(m)/scale*100).toFixed(1)}%"></i><span class="ref" style="left:${(REF/scale*100).toFixed(1)}%"></span></span><span class="v">${fmt1(pw(m))}</span></div>`).join("")).join("")+
     `<p class="anafoot">Der Hauptmuskel eines Geräts zählt voll, mitarbeitende Muskeln halb.</p></section>`;
   /* Wochenrhythmus (immer letzte 8 Wochen) */
