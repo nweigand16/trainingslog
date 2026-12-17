@@ -214,6 +214,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 .chip.done:not([aria-pressed=true])::before{content:"✓ ";color:var(--ok);font-weight:700}
 .last.today{background:var(--okt);color:var(--ok);font-weight:500}
 .muspick{display:flex;flex-wrap:wrap;gap:6px}.muspick .chip{min-height:36px;padding:5px 11px;font-size:13px}
+.addbox{margin-top:14px;border:1px dashed var(--bodys)}
 .edlab{font-size:13px;font-weight:600;color:var(--mute);margin-top:2px}
 @media(max-width:420px){.nav button{font-size:11px}.nav button span{width:46px}}
 [data-page=ana]{max-width:720px}
@@ -308,7 +309,7 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
       <form id="formG">
         <div id="picker"><div class="edhead"><span class="l">Gerät wählen</span><button type="button" class="pen" data-pen="g" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span>Bearbeiten</span></button></div><p class="edhint" id="edHintG" hidden>Tippe auf ein Gerät, um Name, Beschreibung oder Hersteller zu ändern.</p><div class="groups" id="groups"></div>
         <div class="devlist" id="devs"></div>
-        <div class="ownbox edbox" id="edG" hidden><b>Bearbeiten</b><input type="text" id="edNameG" maxlength="40" autocomplete="off" aria-label="Name"><input type="text" id="edDescG" maxlength="80" autocomplete="off" placeholder="Kurze Beschreibung" aria-label="Beschreibung"><input type="text" id="edBrandG" maxlength="30" autocomplete="off" placeholder="Hersteller, z. B. gym80 oder Cybex" aria-label="Hersteller"><div class="edlab">Trainierte Muskeln (für die Analyse)</div><div class="muspick" id="edMusG"></div><div class="ownbtns"><button type="button" class="mini ok" data-edok="g">Speichern</button><button type="button" class="mini" data-edno="g">Abbrechen</button></div><button type="button" class="rmlink" data-norec hidden style="color:var(--g)">Nur aus „Zuletzt“ entfernen</button><button type="button" class="rmlink" data-edrm="g">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfG" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="g">Ja, löschen</button><button type="button" class="mini" data-cfno="g">Abbrechen</button></div></div><button type="button" class="restore" id="resG" hidden></button><div id="addBoxG"><div class="inline"><input type="text" id="newDev" placeholder="Gerät oder Übung nicht dabei? Name eintippen" autocomplete="off" maxlength="40"><button type="button" class="chip" id="addDev">OK</button></div></div></div>
+        <div class="ownbox edbox" id="edG" hidden><b>Bearbeiten</b><input type="text" id="edNameG" maxlength="40" autocomplete="off" aria-label="Name"><input type="text" id="edDescG" maxlength="80" autocomplete="off" placeholder="Kurze Beschreibung" aria-label="Beschreibung"><input type="text" id="edBrandG" maxlength="30" autocomplete="off" placeholder="Hersteller, z. B. gym80 oder Cybex" aria-label="Hersteller"><div class="edlab">Sätze zum Start</div><div class="muspick" id="edSetsG"></div><div class="edlab">Trainierte Muskeln (für die Analyse)</div><div class="muspick" id="edMusG"></div><div class="ownbtns"><button type="button" class="mini ok" data-edok="g">Speichern</button><button type="button" class="mini" data-edno="g">Abbrechen</button></div><button type="button" class="rmlink" data-norec hidden style="color:var(--g)">Nur aus „Zuletzt“ entfernen</button><button type="button" class="rmlink" data-edrm="g">Aus der Liste entfernen</button></div><div class="ownbox cfbox" id="cfG" hidden><p></p><div class="ownbtns"><button type="button" class="mini danger solid" data-cfok="g">Ja, löschen</button><button type="button" class="mini" data-cfno="g">Abbrechen</button></div></div><button type="button" class="restore" id="resG" hidden></button><div id="addBoxG" class="ownbox edbox addbox" hidden><b>Neues Gerät oder neue Übung</b><input type="text" id="newDev" placeholder="Name, z. B. Kabelzug" autocomplete="off" maxlength="40" aria-label="Name"><input type="text" id="newDesc" placeholder="Kurze Beschreibung (optional)" autocomplete="off" maxlength="80" aria-label="Beschreibung"><input type="text" id="newBrand" placeholder="Hersteller (optional)" autocomplete="off" maxlength="30" aria-label="Hersteller"><div class="edlab">Sätze zum Start</div><div class="muspick" id="newSets"></div><div class="edlab">Trainierte Muskeln (optional, der zuerst gewählte zählt als Hauptmuskel)</div><div class="muspick" id="newMus"></div><div class="ownbtns"><button type="button" class="mini ok" id="addDev">Hinzufügen</button></div><p class="hint" id="newNote" hidden style="margin:0"></p></div></div>
         <div id="setBox" hidden>
           <button type="button" class="back" id="chg">‹ Zurück zur Geräteübersicht</button>
           <div class="selhead"><div><div class="sel" id="selName"></div><div class="mus" id="musTxt"></div></div><div id="musFig"></div></div>
@@ -496,8 +497,8 @@ let g={dev:null,sets:[]},grp=null,extra={g:[],c:[],y:[]};
 let c={dev:null,min:10,km:"",warm:true};
 let y={sport:"Yoga",min:45,rpe:null};
 const LSPR="trainingslog-prefs";
-let prefs={mus:{},hidden:{g:[],c:[],y:[]},desc:{},custom:{g:[],c:[],y:[]},ren:{g:{},c:{},y:{}},norecent:{},brand:{}};
-function cleanPrefs(o){const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,40)).slice(0,200):[];const t3=v=>({g:ar(v&&v.g),c:ar(v&&v.c),y:ar(v&&v.y)});const d={};if(o&&o.desc&&typeof o.desc==="object")Object.keys(o.desc).slice(0,300).forEach(k=>{if(typeof o.desc[k]==="string")d[k.slice(0,40)]=o.desc[k].slice(0,80)});const mp=v=>{const r={};if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="string"&&v[k].trim())r[k.slice(0,40)]=v[k].slice(0,40)});return r};const rn=o&&o.ren;return{mus:(()=>{const r={};const v=o&&o.mus;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(Array.isArray(v[k]))r[k.slice(0,40)]=[...new Set(v[k].filter(m=>typeof m==="string"&&m in MNAME))]});return r})(),hidden:t3(o&&o.hidden),desc:d,custom:t3(o&&o.custom),ren:{g:mp(rn&&rn.g),c:mp(rn&&rn.c),y:mp(rn&&rn.y)},brand:(()=>{const r={};const v=o&&o.brand;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string")r[k.slice(0,40)]=v[k].slice(0,30)});return r})(),norecent:(()=>{const r={};const v=o&&o.norecent;if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="number")r[k.slice(0,40)]=v[k]});return r})()}}
+let prefs={nsets:{},mus:{},hidden:{g:[],c:[],y:[]},desc:{},custom:{g:[],c:[],y:[]},ren:{g:{},c:{},y:{}},norecent:{},brand:{}};
+function cleanPrefs(o){const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==="string").map(x=>x.slice(0,40)).slice(0,200):[];const t3=v=>({g:ar(v&&v.g),c:ar(v&&v.c),y:ar(v&&v.y)});const d={};if(o&&o.desc&&typeof o.desc==="object")Object.keys(o.desc).slice(0,300).forEach(k=>{if(typeof o.desc[k]==="string")d[k.slice(0,40)]=o.desc[k].slice(0,80)});const mp=v=>{const r={};if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="string"&&v[k].trim())r[k.slice(0,40)]=v[k].slice(0,40)});return r};const rn=o&&o.ren;return{nsets:(()=>{const r={};const v=o&&o.nsets;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{const n=Math.round(+v[k]);if(n>=1&&n<=8)r[k.slice(0,40)]=n});return r})(),mus:(()=>{const r={};const v=o&&o.mus;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(Array.isArray(v[k]))r[k.slice(0,40)]=[...new Set(v[k].filter(m=>typeof m==="string"&&m in MNAME))]});return r})(),hidden:t3(o&&o.hidden),desc:d,custom:t3(o&&o.custom),ren:{g:mp(rn&&rn.g),c:mp(rn&&rn.c),y:mp(rn&&rn.y)},brand:(()=>{const r={};const v=o&&o.brand;if(v&&typeof v==="object")Object.keys(v).slice(0,300).forEach(k=>{if(typeof v[k]==="string")r[k.slice(0,40)]=v[k].slice(0,30)});return r})(),norecent:(()=>{const r={};const v=o&&o.norecent;if(v&&typeof v==="object")Object.keys(v).slice(0,200).forEach(k=>{if(typeof v[k]==="number")r[k.slice(0,40)]=v[k]});return r})()}}
 try{prefs=cleanPrefs(JSON.parse(localStorage.getItem(LSPR)||"{}"))}catch(e){}
 extra={g:[...prefs.custom.g],c:[...prefs.custom.c],y:[...prefs.custom.y]};
 const edit={g:false,c:false,y:false};let askHide=null,editItem=null;
@@ -507,11 +508,14 @@ function orig(t,n){const m=prefs.ren[t];for(const k in m)if(m[k]===n)return k;re
 function musOf(n){const k=orig("g",n);return(prefs.mus&&k in prefs.mus)?prefs.mus[k]:(MUSCLES[k]||[])}
 function doneOn(n,day){const k=orig("g",n);const names=COMBO[k]?COMBO[k]:[n];let s=0;entries.forEach(e=>{if(e.t==="g"&&e.day===day&&names.includes(e.geraet))s+=e.sets.length});return s}
 const doneTxt=n=>{const t=selDay===dayKey(new Date());return `<span class="okb"><i>✓</i>${t?"Heute erledigt":"Erledigt"} · ${n} ${n===1?"Satz":"Sätze"}</span>`};
-let edMus=[];
-function renderEdMus(){const el=$("edMusG");if(el)el.innerHTML=Object.keys(MNAME).map(m=>{const i=edMus.indexOf(m);return `<button type="button" class="chip" data-emus="${m}" aria-pressed="${i>=0}">${esc(MNAME[m])}${i===0&&edMus.length>1?" · Haupt":""}</button>`}).join("")}
+let edMus=[],edNs=3,newMus=[],newNs=3;
+const nsOf=n=>(prefs.nsets&&prefs.nsets[orig("g",n)])||3;
+const nsChips=(cur,attr)=>[1,2,3,4,5,6].map(i=>`<button type="button" class="chip" ${attr}="${i}" aria-pressed="${i===cur}">${i}</button>`).join("");
+function renderNew(){$("newSets").innerHTML=nsChips(newNs,"data-nns");$("newMus").innerHTML=Object.keys(MNAME).map(m=>{const i=newMus.indexOf(m);return `<button type="button" class="chip" data-nmus="${m}" aria-pressed="${i>=0}">${esc(MNAME[m])}${i===0&&newMus.length>1?" · Haupt":""}</button>`}).join("")}
+function renderEdMus(){const sg=$("edSetsG");if(sg)sg.innerHTML=nsChips(edNs,"data-ens");const el=$("edMusG");if(el)el.innerHTML=Object.keys(MNAME).map(m=>{const i=edMus.indexOf(m);return `<button type="button" class="chip" data-emus="${m}" aria-pressed="${i>=0}">${esc(MNAME[m])}${i===0&&edMus.length>1?" · Haupt":""}</button>`}).join("")}
 const isBuiltin=(t,k)=>t==="g"?(k in HINT):(t==="c"?CARDIO:SPORTS).includes(k);
 const RENDER=t=>({g:renderG,c:renderC,y:renderY})[t]();
-function openEdit(t,n){askHide=null;editItem={t,n};const T=t.toUpperCase();$("edName"+T).value=n;if(t==="g"){const k=orig("g",n),l=lastFor("g","geraet",n);$("edDescG").value=prefs.desc[k]||HINT[k]||"";$("edBrandG").value=brandOf(k);edMus=[...musOf(n)];renderEdMus()}RENDER(t)}
+function openEdit(t,n){askHide=null;editItem={t,n};const T=t.toUpperCase();$("edName"+T).value=n;if(t==="g"){const k=orig("g",n),l=lastFor("g","geraet",n);$("edDescG").value=prefs.desc[k]||HINT[k]||"";$("edBrandG").value=brandOf(k);edMus=[...musOf(n)];edNs=nsOf(n);renderEdMus()}RENDER(t)}
 function saveEdit(){
   if(!editItem)return;const {t,n}=editItem,T=t.toUpperCase();const nn=$("edName"+T).value.trim().slice(0,40);if(!nn)return;
   const k=orig(t,n),bi=isBuiltin(t,k);
@@ -521,12 +525,12 @@ function saveEdit(){
     const f=t==="y"?"sport":"geraet";entries.filter(e=>e.t===t&&e[f]===n).forEach(e=>put(Object.assign({},e,{[f]:nn})));
     if(t==="g"&&g.dev===n)g.dev=nn;if(t==="c"&&c.dev===n)c.dev=nn;if(t==="y"&&y.sport===n)y.sport=nn;
   }
-  if(t==="g"){const ds=$("edDescG").value.trim().slice(0,80);const key=bi?k:nn;if(!bi&&n!==nn)delete prefs.desc[n];if(ds&&ds!==HINT[k])prefs.desc[key]=ds;else delete prefs.desc[key];const br=$("edBrandG").value.trim().slice(0,30);if(!bi&&n!==nn)delete prefs.brand[n];if(br!==(BRAND[key]||""))prefs.brand[key]=br;else delete prefs.brand[key];if(!bi&&n!==nn)delete prefs.mus[n];if(JSON.stringify(edMus)!==JSON.stringify(MUSCLES[key]||[]))prefs.mus[key]=[...edMus];else delete prefs.mus[key]}
+  if(t==="g"){const ds=$("edDescG").value.trim().slice(0,80);const key=bi?k:nn;if(!bi&&n!==nn)delete prefs.desc[n];if(ds&&ds!==HINT[k])prefs.desc[key]=ds;else delete prefs.desc[key];const br=$("edBrandG").value.trim().slice(0,30);if(!bi&&n!==nn)delete prefs.brand[n];if(br!==(BRAND[key]||""))prefs.brand[key]=br;else delete prefs.brand[key];if(!bi&&n!==nn){delete prefs.mus[n];delete prefs.nsets[n]}if(edNs!==3)prefs.nsets[key]=edNs;else delete prefs.nsets[key];if(JSON.stringify(edMus)!==JSON.stringify(MUSCLES[key]||[]))prefs.mus[key]=[...edMus];else delete prefs.mus[key]}
   editItem=null;savePrefs();RENDER(t);showToast("Gespeichert",false);
 }
 const isHid=(t,n)=>prefs.hidden[t].includes(n);
 function savePrefs(){prefs.custom={g:[...extra.g],c:[...extra.c],y:[...extra.y]};try{localStorage.setItem(LSPR,JSON.stringify(prefs))}catch(e){}if(typeof saveProfil==="function")saveProfil()}
-function edUi(t,T){document.querySelectorAll(`[data-pen="${t}"]`).forEach(b=>{b.setAttribute("aria-pressed",edit[t]);b.lastElementChild.textContent=edit[t]?"Bearbeiten beenden":"Bearbeiten"});const ed=$("ed"+T);if(ed&&t==="g"){const nr=ed.querySelector("[data-norec]");nr.hidden=!(grp==="Zuletzt"&&editItem&&isBuiltin("g",orig("g",editItem.n)))}if(ed){ed.hidden=!(edit[t]&&editItem&&editItem.t===t);const rl=ed.querySelector("[data-edrm]");if(rl&&editItem)rl.textContent=`„${editItem.n}“ aus der App löschen`}const cf=$("cf"+T);if(cf){cf.hidden=!(edit[t]&&askHide&&askHide.t===t);if(!cf.hidden)cf.querySelector("p").textContent=`„${askHide.n}“ wirklich aus der App löschen? Deine Einträge im Verlauf bleiben erhalten.`}const h=$("edHint"+T);if(h)h.hidden=!edit[t];const r=$("res"+T),n=prefs.hidden[t].length;if(r){r.hidden=!edit[t]||!n;r.textContent=`${n} entfernte${n===1?"s":""} zurückholen`}if(t==="g")$("addBoxG").hidden=edit.g}
+function edUi(t,T){document.querySelectorAll(`[data-pen="${t}"]`).forEach(b=>{b.setAttribute("aria-pressed",edit[t]);b.lastElementChild.textContent=edit[t]?"Bearbeiten beenden":"Bearbeiten"});const ed=$("ed"+T);if(ed&&t==="g"){const nr=ed.querySelector("[data-norec]");nr.hidden=!(grp==="Zuletzt"&&editItem&&isBuiltin("g",orig("g",editItem.n)))}if(ed){ed.hidden=!(edit[t]&&editItem&&editItem.t===t);const rl=ed.querySelector("[data-edrm]");if(rl&&editItem)rl.textContent=`„${editItem.n}“ aus der App löschen`}const cf=$("cf"+T);if(cf){cf.hidden=!(edit[t]&&askHide&&askHide.t===t);if(!cf.hidden)cf.querySelector("p").textContent=`„${askHide.n}“ wirklich aus der App löschen? Deine Einträge im Verlauf bleiben erhalten.`}const h=$("edHint"+T);if(h)h.hidden=!edit[t];const r=$("res"+T),n=prefs.hidden[t].length;if(r){r.hidden=!edit[t]||!n;r.textContent=`${n} entfernte${n===1?"s":""} zurückholen`}if(t==="g"){$("addBoxG").hidden=!edit.g;if(edit.g)renderNew()}}
 
 function norm(e){
   e=Object.assign({},e);
@@ -744,7 +748,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(editing)end
 
 function pickDev(n){if(!g.dev)pushNav("dev");
   g.dev=n;const cps=COMBO[orig("g",n)];
-  const def=l=>l?l.sets.map(s=>({kg:s.kg,wdh:s.wdh})):[{kg:20,wdh:12},{kg:20,wdh:12},{kg:20,wdh:12}];
+  const def=l=>l?l.sets.map(s=>({kg:s.kg,wdh:s.wdh})):Array.from({length:nsOf(n)},()=>({kg:20,wdh:12}));
   g.parts=cps?cps.map(pn=>({name:pn,sets:def(lastFor("g","geraet",pn))})):null;
   const l=lastFor("g","geraet",cps?cps[0]:n);
   g.sets=def(l);
@@ -786,13 +790,19 @@ $("delOk").onclick=()=>{
 $("chg").onclick=()=>{if(editing){endEdit();return}if(BK&&navStack[navStack.length-1]==="dev"){history.back();return}g.dev=null;renderG();toEntry()};
 $("addSet").onclick=()=>{const s=g.sets[g.sets.length-1]||{kg:20,wdh:12};g.sets.push({kg:s.kg,wdh:s.wdh});renderSets()};
 function addCustom(inp,t,fn){const v=$(inp).value.trim().slice(0,40);if(!v)return;if(!extra[t].includes(v))extra[t].unshift(v);prefs.hidden[t]=prefs.hidden[t].filter(x=>x!==v);$(inp).value="";savePrefs();fn(v)}
-$("addDev").onclick=()=>addCustom("newDev","g",v=>{grp="Zuletzt";pickDev(v)});
+$("addDev").onclick=()=>{const v=$("newDev").value.trim().slice(0,40);if(!v){$("newNote").hidden=false;$("newNote").textContent="Bitte gib einen Namen ein.";return}
+  if(allDevs().includes(v)&&!extra.g.includes(v)){$("newNote").hidden=false;$("newNote").textContent="„"+v+"“ gibt es schon.";return}
+  const ds=$("newDesc").value.trim().slice(0,80),br=$("newBrand").value.trim().slice(0,30);
+  if(ds)prefs.desc[v]=ds;if(br)prefs.brand[v]=br;if(newMus.length)prefs.mus[v]=[...newMus];if(newNs!==3)prefs.nsets[v]=newNs;
+  $("newDesc").value="";$("newBrand").value="";$("newNote").hidden=true;newMus=[];newNs=3;
+  addCustom("newDev","g",v2=>{edit.g=false;editItem=null;askHide=null;grp="Zuletzt";pickDev(v2);showToast("„"+v2+"“ hinzugefügt",false)})};
 $("cAdd").onclick=()=>addCustom("cNew","c",v=>{c.dev=v;renderC()});
 $("yAdd").onclick=()=>addCustom("yNew","y",v=>{y.sport=v;renderY()});
 [["newDev","addDev"],["cNew","cAdd"],["yNew","yAdd"]].forEach(([i,b])=>$(i).addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();$(b).click()}}));
 
 function askItem(t,n){editItem=null;askHide={t,n};({g:renderG,c:renderC,y:renderY})[t]()}
 function hideItem(t,n){askHide=null;if(!prefs.hidden[t].includes(n))prefs.hidden[t].push(n);if(t==="c"&&c.dev===n)c.dev=null;if(t==="y"&&y.sport===n)y.sport=null;savePrefs();({g:renderG,c:renderC,y:renderY})[t]();showToast("„"+n+"“ aus der Liste entfernt",false)}
+document.addEventListener("click",ev=>{const x=ev.target.closest("[data-ens],[data-nns],[data-nmus]");if(x){ev.stopPropagation();if(x.dataset.ens){edNs=+x.dataset.ens;renderEdMus()}else if(x.dataset.nns){newNs=+x.dataset.nns;renderNew()}else{const m=x.dataset.nmus,i=newMus.indexOf(m);if(i>=0)newMus.splice(i,1);else newMus.push(m);renderNew()}}},true);
 document.addEventListener("click",ev=>{const em=ev.target.closest("[data-emus]");if(em){ev.stopPropagation();const m=em.dataset.emus,i=edMus.indexOf(m);if(i>=0)edMus.splice(i,1);else edMus.push(m);renderEdMus();return}},true);
 document.addEventListener("click",ev=>{const eo=ev.target.closest("[data-edok]"),en=ev.target.closest("[data-edno]"),er=ev.target.closest("[data-edrm]");
   if(eo){ev.stopPropagation();saveEdit();return}if(en&&editItem){ev.stopPropagation();const t=editItem.t;editItem=null;RENDER(t);return}if(er&&editItem){ev.stopPropagation();askItem(editItem.t,editItem.n);return}
