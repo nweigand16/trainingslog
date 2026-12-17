@@ -261,6 +261,10 @@ button.edrow{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:poi
 .tipc b{display:block;font-size:15px}
 .tipc p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .tipc .chips{margin-top:8px;gap:6px}
+.tipc{transition:opacity .3s}.tipc.bye{background:var(--okt);color:var(--ok)}
+.tipbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.tipbtns button{border:0;background:transparent;color:var(--g);font:600 13px "Roboto Flex",Roboto,sans-serif;min-height:36px;padding:0 10px;border-radius:999px;cursor:pointer}
+.tipbtns button:first-child{background:var(--card);border:1px solid var(--line)}
 .tipc .chip{min-height:36px;padding:5px 12px;font-size:14px}
 .weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin-top:10px}
 .wk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
@@ -922,6 +926,9 @@ function balRow(title,ln,rn,lv,rv,hint){
   const v=ok?`<span class="pill ok">ausgewogen</span>`:`<span class="pill warn">gern mehr ${esc(p<40?ln:rn)}</span>`;
   return `<div class="bal"><div class="balh"><span>${esc(ln)} ${p} %</span><span>${esc(rn)} ${100-p} %</span></div><div class="balbar" role="img" aria-label="${esc(title)}: ${esc(ln)} ${p} Prozent, ${esc(rn)} ${100-p} Prozent"><i class="bl" style="width:${p}%"></i><i class="br" style="flex:1"></i><span class="zone"></span></div><div class="balv">${v}<span>${esc(hint)}</span></div></div>`}
 let anaVol=null,anaWks=1;
+const LSTIP="trainingslog-tipsnooze";
+function tipSnooze(){try{const o=JSON.parse(localStorage.getItem(LSTIP)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
+function setSnooze(id,until){const o=tipSnooze();const n=Date.now();Object.keys(o).forEach(k=>{if(o[k]<n)delete o[k]});if(until)o[id]=until;try{localStorage.setItem(LSTIP,JSON.stringify(until===undefined?{}:o))}catch(e){}}
 function renderAna(){
   document.querySelectorAll("[data-ar]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.ar===anaDays));
   const el=$("ana");if(!el)return;
@@ -940,26 +947,58 @@ function renderAna(){
   <div class="anabody">${bodySvg([],heat)}<div class="cap"><span>vorne</span><span>hinten</span></div></div>
   <div class="mtip" id="mtip">${mx?"Tippe auf einen Muskel für Details.":"Im Zeitraum noch kein Krafttraining."}</div>
   <div class="heatkey"><span class="zero"></span><span>nicht trainiert</span><span class="ramp"></span><span>wenig → am meisten</span></div></section>`;
-  /* Tipps */
-  const tips=[];
-  if(days.size){const top=Object.keys(vol).filter(m=>vol[m]).sort((x,z)=>vol[z]-vol[x]).slice(0,2).map(m=>MNAME[m]);tips.push(`<div class="tipc good"><b>Schön, dass du dabei warst</b><p>${days.size} ${days.size===1?"Trainingstag":"Trainingstage"} ${esc(rangeTxt)}.${top.length?" Am meisten dabei: "+esc(top.join(" und "))+".":""}</p></div>`)}
+  /* Für dich: Lob und Ideen (wechseln täglich, Ideen lassen sich pausieren) */
+  const seed=dayKey(new Date());
+  const hsh=k=>{let x=2166136261;for(const ch of seed+k)x=Math.imul(x^ch.charCodeAt(0),16777619)>>>0;return x};
+  const pick=(id,arr)=>arr[hsh(id)%arr.length];
+  const mix=arr=>arr.slice().sort((a,b)=>hsh(a.id)-hsh(b.id));
+  const sn=tipSnooze();const now=Date.now();
+  const fmtD=k=>new Date(k+"T12:00").toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+  const good=[],ideas=[];
+  const gEs=entries.filter(e=>e.t==="g");
+  /* Lob */
+  const top=Object.keys(vol).filter(m=>vol[m]).sort((x,z)=>vol[z]-vol[x]).slice(0,2).map(m=>MNAME[m]);
+  const opener=days.size?{id:"open",t:pick("open",["Schön, dass du dabei warst","Da ist einiges zusammengekommen","Stark, wie du dranbleibst","Du warst fleißig"]),p:`${days.size} ${days.size===1?"Trainingstag":"Trainingstage"} ${rangeTxt}.${top.length?" Am meisten dabei: "+top.join(" und ")+".":""}`}
+    :{id:"open0",t:"Schön, dass du reinschaust",p:`${rangeTxt.charAt(0).toUpperCase()+rangeTxt.slice(1)} ist noch nichts eingetragen. Jeder Anfang zählt, ganz in deinem Tempo.`};
+  {const best=[];new Set(gEs.filter(e=>e.day>=from).map(e=>e.geraet)).forEach(n=>{if(ASSIST(n))return;const before=gEs.filter(e=>e.geraet===n&&e.day<from);if(!before.length)return;const b0=Math.max(...before.map(maxKg)),b1=Math.max(...gEs.filter(e=>e.geraet===n&&e.day>=from).map(maxKg));if(b1>b0)best.push([n,b1,b1/b0])});
+    if(best.length){const [n,kg]=best.sort((a,b)=>b[2]-a[2])[0];good.push({id:"pr",t:pick("pr",["Neuer Bestwert!","Stärker als je zuvor","Da geht was"]),p:`${n}: ${de(kg)} kg, so viel wie noch nie.`})}}
+  {const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const has=new Set(entries.map(e=>e.day));let n=0;
+    for(let i=0;i<60;i++){const s=new Date(mon);s.setDate(mon.getDate()-7*i);let any=false;for(let d=0;d<7;d++){const x=new Date(s);x.setDate(s.getDate()+d);if(has.has(dayKey(x)))any=true}if(any)n++;else if(i>0)break}
+    if(n>=3)good.push({id:"streak",t:pick("streak",[n+" Wochen am Stück dabei","Dranbleiben klappt",n+" Wochen ohne Lücke"]),p:`Seit ${n} Wochen warst du jede Woche mindestens einmal aktiv.`})}
+  {const tot=gEs.reduce((a,e)=>a+e.sets.length,0);const ms=[5000,2000,1000,500,250,100].find(x=>tot>=x);if(ms){const first=entries.map(e=>e.day).sort()[0];good.push({id:"ms",t:pick("ms",["Schon über "+ms+" Sätze","Über "+ms+" Sätze geschafft"]),p:`Seit deinem ersten Eintrag am ${fmtD(first)}. Jeder einzelne zählt.`})}}
+  if(days.size>=4){const c=[0,0,0,0,0,0,0];days.forEach(k=>c[new Date(k+"T12:00").getDay()]++);const mxd=Math.max(...c),wd=c.indexOf(mxd);if(c.filter(v=>v===mxd).length===1){const nm=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][wd];good.push({id:"wd",t:pick("wd",["Dein Lieblingstag: "+nm,nm+" ist dein Tag"]),p:`An keinem anderen Wochentag trainierst du so oft.`})}}
+  {const t7=new Date();t7.setDate(t7.getDate()-6);const n7=new Set(entries.filter(e=>e.day>=dayKey(t7)).map(e=>e.day)).size;if(n7>=5)good.push({id:"rest",t:pick("rest",["Pausen gehören dazu","Gönn dir auch Ruhe"]),p:`${n7} Trainingstage in den letzten 7 Tagen, richtig fleißig. Muskeln wachsen in der Erholung.`})}
+  {const t14=new Date();t14.setDate(t14.getDate()-13);const k14=dayKey(t14);const nw=[...new Set(gEs.map(e=>e.geraet))].filter(n=>{const f=gEs.filter(e=>e.geraet===n).map(e=>e.day).sort()[0];return f>=k14&&gEs.some(e=>e.day<k14)});if(nw.length){const n=pick("new",nw);good.push({id:"new",t:pick("newt",["Neu dabei: "+n,"Was Neues ausprobiert"]),p:`${pick("newt",["Neu dabei: "+n,"Was Neues ausprobiert"]).startsWith("Neu")?"Schön":n+" ist neu dabei. Schön"}, dass du Neues ausprobierst.`})}}
+  if(endu>=150)good.push({id:"enduok",t:pick("enduok",["Ausdauer: richtig gut dabei","Dein Herz freut sich"]),p:`Etwa ${Math.round(endu)} Minuten pro Woche, damit bist du im empfohlenen Bereich.`});
+  /* Ideen */
   const un=Object.keys(unk);
-  if(un.length)tips.push(`<div class="tipc"><b>${un.length===1?"Ein Gerät ist":un.length+" Geräte sind"} noch keinem Muskel zugeordnet</b><p>${esc(un.join(", "))} ${un.length===1?"zählt":"zählen"} deshalb nicht mit. Tippe drauf und wähle die Muskeln aus.</p><div class="chips">${un.map(n=>`<button type="button" class="chip" data-gomus="${esc(n)}">${esc(n)} ✎</button>`).join("")}</div></div>`);
   if(mx){
-    const low=Object.keys(vol).filter(m=>vol[m]<mx*0.2).sort((a,b)=>vol[a]-vol[b]);
-    const seen=new Set();
-    low.slice(0,2).forEach(m=>{const ds=devsFor([m],3).filter(n=>!seen.has(n));ds.forEach(n=>seen.add(n));
-      tips.push(`<div class="tipc"><b>Hier ist noch Platz: ${esc(MNAME[m])}</b><p>${vol[m]?"War "+esc(rangeTxt)+" eher selten dabei.":"War "+esc(rangeTxt)+" noch nicht dabei."}${ds.length?" Wenn du Lust hast, passt dazu:":""}</p>${devChips(ds)}</div>`)});
-    const nT0=tips.length;const pu=sumOf(vol,PUSH),pl=sumOf(vol,PULL);
-    if(pu+pl&&pl/(pu+pl)<0.4)tips.push(`<div class="tipc"><b>Kleine Idee: etwas mehr Rücken</b><p>Gerade drückst du öfter (Brust, Schultern, Trizeps), als du ziehst. Ein Rückengerät ab und zu gleicht das schön aus und tut der Haltung gut.</p>${devChips(devsFor(["upper","lats","rdelts"],3))}</div>`);
-    else if(pu+pl&&pu/(pu+pl)<0.4)tips.push(`<div class="tipc"><b>Kleine Idee: etwas mehr drücken</b><p>Rücken und Bizeps sind schön dabei. Brust, Schultern oder Trizeps dürfen gern öfter mitmachen.</p>${devChips(devsFor(["chest","delts","tri"],3))}</div>`);
+    const low=Object.keys(vol).filter(m=>vol[m]<mx*0.2);
+    low.forEach(m=>ideas.push({id:"low-"+m,t:pick("low"+m,["Hier ist noch Platz: "+MNAME[m],MNAME[m]+" freut sich über Besuch","Wie wär's mit "+MNAME[m]+"?","Kleiner Abstecher: "+MNAME[m]]),p:(vol[m]?pick("lowp"+m,["Kam "+rangeTxt+" eher selten vor.","War "+rangeTxt+" nur ab und zu dabei."]):pick("lowp"+m,["War "+rangeTxt+" noch nicht dabei.","Hat "+rangeTxt+" noch Pause gemacht."])),ds:devsFor([m],3)}));
+    const pu=sumOf(vol,PUSH),pl=sumOf(vol,PULL);
+    if(pu+pl&&pl/(pu+pl)<0.4)ideas.push({id:"pull",t:pick("pull",["Kleine Idee: etwas mehr Rücken","Dein Rücken sagt Hallo","Ziehen statt drücken?"]),p:pick("pullp",["Gerade drückst du öfter (Brust, Schultern, Trizeps), als du ziehst. Ein Rückengerät ab und zu gleicht das schön aus.","Ein starker Rücken ist das Gegenstück zu Brust und Schultern und tut der Haltung gut."]),ds:devsFor(["upper","lats","rdelts"],3)});
+    else if(pu+pl&&pu/(pu+pl)<0.4)ideas.push({id:"push",t:pick("push",["Kleine Idee: etwas mehr drücken","Brust und Schultern warten schon"]),p:"Rücken und Bizeps sind schön dabei. Brust, Schultern oder Trizeps dürfen gern öfter mitmachen.",ds:devsFor(["chest","delts","tri"],3)});
     const uv=sumOf(vol,UPPER),lv=sumOf(vol,LOWER);
-    if(tips.length>nT0){}else if(uv+lv&&lv/(uv+lv)<0.35)tips.push(`<div class="tipc"><b>Kleine Idee: Beine mal wieder</b><p>Die Beine sind die größten Muskeln im Körper. Schon ein Beingerät beim nächsten Training bringt die Balance näher zusammen.</p>${devChips(devsFor(["quads","hams","glutes"],3))}</div>`);
-    else if(uv+lv&&uv/(uv+lv)<0.35)tips.push(`<div class="tipc"><b>Kleine Idee: Oberkörper mal wieder</b><p>Deine Beine sind fleißig. Ein Gerät für Brust oder Rücken passt gut dazu.</p>${devChips(devsFor(["chest","lats","upper"],3))}</div>`);
-    if(!low.length&&tips.length===(un.length?1:0)+(days.size?1:0))tips.push(`<div class="tipc good"><b>Schön ausgewogen</b><p>Alle Muskelgruppen waren ${esc(rangeTxt)} dabei. Mach einfach so weiter, wie es dir guttut.</p></div>`);
+    if(uv+lv&&lv/(uv+lv)<0.35)ideas.push({id:"legs",t:pick("legs",["Beine mal wieder?","Kleiner Beintag gefällig?","Deine Beine vermissen dich ein bisschen"]),p:pick("legsp",["Die Beine sind die größten Muskeln im Körper. Schon ein Beingerät beim nächsten Mal bringt die Balance näher zusammen.","Ein Beingerät zwischendurch, und die Balance sieht gleich anders aus."]),ds:devsFor(["quads","hams","glutes"],3)});
+    else if(uv+lv&&uv/(uv+lv)<0.35)ideas.push({id:"upper",t:pick("upper",["Oberkörper mal wieder?","Arme und Rücken winken"]),p:"Deine Beine sind fleißig. Ein Gerät für Brust oder Rücken passt gut dazu.",ds:devsFor(["chest","lats","upper"],3)});
+    if(!low.length&&!ideas.length)good.push({id:"bal",t:pick("bal",["Schön ausgewogen","Rundum gut verteilt"]),p:`Alle Muskelgruppen waren ${rangeTxt} dabei. Mach einfach so weiter, wie es dir guttut.`});
   }
-  if(wks>=1)tips.push(`<div class="tipc${endu>=150?" good":""}"><b>Ausdauer: etwa ${Math.round(endu)} Minuten pro Woche</b><p>${endu>=150?"Schön, damit bist du im empfohlenen Bereich.":"Jede Minute zählt. Als grobe Orientierung nennt die WHO 150 Minuten pro Woche, Spaziergänge und Radfahren gehören auch dazu."} Gezählt werden Cardio und Sport außer Yoga.</p></div>`);
-  h+=`<section class="panel"><h3>Ideen fürs nächste Training</h3><p class="anasub">Nur Anregungen aus deinen Einträgen, kein Muss.</p><div class="tips">${tips.join("")}</div></section>`;
+  if(endu<150&&wks>=1)ideas.push({id:"endu",t:pick("endu",["Ein bisschen Puls?","Lust auf Bewegung draußen?","Cardio zum Aufwärmen?"]),p:`Gerade etwa ${Math.round(endu)} Minuten pro Woche. Als grobe Orientierung nennt die WHO 150 Minuten. Spaziergänge, Radfahren und Crosstrainer zählen alle mit.`});
+  {const t21=new Date();t21.setDate(t21.getDate()-21);const k21=dayKey(t21);const lost=[...new Set(gEs.map(e=>e.geraet))].filter(n=>{const es2=gEs.filter(e=>e.geraet===n);return es2.length>=2&&!es2.some(e=>e.day>=k21)&&!isHid("g",n)});
+    if(lost.length){const n=pick("lost",lost),l=lastFor("g","geraet",n);ideas.push({id:"lost-"+n,t:pick("lostt",["Lange nicht gesehen: "+n,n+" vermisst dich","Wieder mal "+n+"?"]),p:`Zuletzt am ${fmtD(l.day)}: ${setsTxt(l.sets)}.`,ds:[PARTOF[n]?dn("g",PARTOF[n]):n]})}}
+  {const ys=entries.filter(e=>e.t==="y"&&orig("y",e.sport)==="Yoga");const t21=new Date();t21.setDate(t21.getDate()-21);if(ys.length&&!ys.some(e=>e.day>=dayKey(t21)))ideas.push({id:"yoga",t:pick("yoga",["Zeit für Yoga?","Mal wieder auf die Matte?"]),p:"Dein letztes Yoga ist schon ein paar Wochen her. Vielleicht passt es ja diese Woche."})}
+  {const usedN=new Set(gEs.map(e=>PARTOF[e.geraet]||orig("g",e.geraet)));const fresh=Object.values(GROUPS).flat().map(([k])=>k).filter(k=>!usedN.has(k)&&!isHid("g",dn("g",k)));if(fresh.length&&gEs.length>=5){const k=pick("fresh",fresh);ideas.push({id:"fresh-"+k,t:pick("fresht",["Mal was Neues: "+dn("g",k),"Neugierig auf "+dn("g",k)+"?"]),p:(prefs.desc[k]||HINT[k]||"")+".",ds:[dn("g",k)]})}}
+  /* zusammenstellen */
+  const shownGood=[opener,...mix(good).slice(0,2)];
+  const open=ideas.filter(i=>!(sn[i.id]>now));const paused=ideas.length-open.length;
+  const shownIdeas=mix(open).slice(0,3);
+  const gCard=o=>`<div class="tipc good"><b>${esc(o.t)}</b><p>${esc(o.p)}</p></div>`;
+  const iCard=o=>`<div class="tipc" data-tipid="${esc(o.id)}"><b>${esc(o.t)}</b><p>${esc(o.p)}${o.ds&&o.ds.length&&!/^(fresh|lost)-/.test(o.id)?" "+pick("pass"+o.id,["Passt dazu:","Zum Beispiel:","Wenn du Lust hast:"]):""}</p>${o.ds?devChips(o.ds):""}<div class="tipbtns"><button type="button" data-tipact="today">✓ Heute</button><button type="button" data-tipact="next">Nächstes Mal</button><button type="button" data-tipact="away">Denk drüber nach</button></div></div>`;
+  let tipsH=shownGood.map(gCard).join("");
+  if(un.length)tipsH+=`<div class="tipc"><b>${un.length===1?"Ein Gerät ist":un.length+" Geräte sind"} noch keinem Muskel zugeordnet</b><p>${esc(un.join(", "))} ${un.length===1?"zählt":"zählen"} deshalb nicht mit. Tippe drauf und wähle die Muskeln aus.</p><div class="chips">${un.map(n=>`<button type="button" class="chip" data-gomus="${esc(n)}">${esc(n)} ✎</button>`).join("")}</div></div>`;
+  tipsH+=shownIdeas.length?shownIdeas.map(iCard).join(""):`<div class="tipc good"><b>Gerade keine Idee offen</b><p>Genieß dein Training, wie es dir gefällt.</p></div>`;
+  if(paused)tipsH+=`<button type="button" class="restore" data-tipreset>${paused===1?"1 Idee pausiert":paused+" Ideen pausiert"} · wieder zeigen</button>`;
+  h+=`<section class="panel"><h3>Für dich</h3><p class="anasub">Ändert sich mit deinen Einträgen und jeden Tag ein bisschen. Nur Anregungen, kein Muss.</p><div class="tips">${tipsH}</div></section>`;
   /* Balance */
   h+=`<section class="panel"><h3>Balance</h3><p class="anasub">Gestrichelt: der Bereich, der als ausgewogen gilt (40 bis 60 %).</p>
   ${balRow("Oberkörper und Beine","Oberkörper","Beine",sumOf(vol,UPPER),sumOf(vol,LOWER),"Oberkörper gegen Beine & Po")}
@@ -985,6 +1024,10 @@ function renderAna(){
 }
 $("anaRange").addEventListener("click",ev=>{const b=ev.target.closest("[data-ar]");if(!b)return;anaDays=+b.dataset.ar;try{localStorage.setItem("trainingslog-ana",anaDays)}catch(e){}renderAna()});
 $("ana").addEventListener("click",ev=>{
+  const ta=ev.target.closest("[data-tipact]");if(ta){const card=ta.closest("[data-tipid]");const id=card.dataset.tipid,a=ta.dataset.tipact;const mid=new Date();mid.setHours(24,0,0,0);
+    setSnooze(id,a==="today"?+mid:a==="next"?Date.now()+3*864e5:Date.now()+30*864e5);
+    card.classList.add("bye");card.innerHTML=`<b>${a==="today"?"Super, viel Spaß dabei!":a==="next"?"Alles klar, ich erinnere dich in ein paar Tagen.":"Okay, die Idee macht erst mal Pause."}</b>`;setTimeout(()=>{card.style.opacity="0";setTimeout(()=>card.remove(),300)},1600);return}
+  if(ev.target.closest("[data-tipreset]")){setSnooze(null,undefined);renderAna();return}
   const hm=ev.target.closest(".hm");if(hm&&anaVol){const m=hm.dataset.m;const v=anaVol[m]||0;$("mtip").innerHTML=`<b>${esc(MNAME[m])}</b>: ${fmt1(v)} Sätze, ${fmt1(v/anaWks)} pro Woche`;return}
   const gd=ev.target.closest("[data-godev]");if(gd){const n=gd.dataset.godev;showPage("train");setTab("g");edit.g=false;editItem=null;pickDev(n);return}
   const gm=ev.target.closest("[data-gomus]");if(gm){const n=gm.dataset.gomus;showPage("train");setTab("g");g.dev=null;edit.g=true;grp="Zuletzt";openEdit("g",n);setTimeout(()=>{const b=$("edG");if(b&&!b.hidden)b.scrollIntoView({block:"center"})},60)}
